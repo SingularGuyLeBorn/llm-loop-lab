@@ -1,0 +1,15 @@
+id: looped_actor_2026
+title: "Looped Actor: Depth-Recurrent Reasoning Models for Reinforcement Learning"
+arxiv: "2609.37432"
+published: "2026-09-29"
+authors:
+  - T. Konstantin Rusch
+  - Tim Seyde
+  - Jared Boyer
+  - Zach J. Patterson
+  - Daniela Rus
+code: https://github.com/camail-official/LoopedActor
+local_code: repos/LoopedActor
+pdf: papers/looped_actor_2026/paper.pdf
+notes: papers/looped_actor_2026/notes.md
+tags: [looped-transformer, depth-recurrence, fixed-point, adaptive-compute, halting, rl]

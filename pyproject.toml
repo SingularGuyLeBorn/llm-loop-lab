@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recurloop-lab"
+version = "0.1.0"
+description = "Looped-transformer research toolkit: data synthesis, SFT/RL/OPD, cross-model loop diagnostics and official evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "torch>=2.6",
+    "transformers>=4.57",
+    "datasets>=3.6",
+    "accelerate>=1.15",
+    "safetensors>=0.5",
+    "huggingface_hub>=0.36",
+    "peft>=0.21",
+    "trl>=0.29",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "nbformat>=5"]
+eval = ["lm-eval>=0.4.13"]
+
+[project.scripts]
+llm-train = "llm_lab.cli:train_main"
+llm-eval = "llm_lab.cli:eval_main"
+llm-download = "llm_lab.cli:download_main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["llm_lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

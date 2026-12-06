@@ -1,0 +1,208 @@
+# =============================================================================
+# Scheme A — project configuration registry
+# All paths are RELATIVE TO THE PROJECT ROOT (env var LLM_RESEARCH_ROOT).
+# Do not hard-code drive letters in new code; use src/llm_lab/config.py instead.
+# =============================================================================
+version: 1
+updated: "2026-12-06"
+
+# --- Top-level layout --------------------------------------------------------
+paths:
+  src: src/llm_lab
+  package: src/llm_lab
+  configs: configs
+  notebooks: notebooks
+  data: data
+  models_base: models/base
+  models_derived: models/derived
+  runs: runs
+  scripts: scripts
+  repos: repos
+  docs: docs
+  envs: envs
+  tools: tools
+  cache: cache
+
+python:
+  interpreter: envs/recurloop/Scripts/python.exe
+  env_name: recurloop
+
+# --- Base models: <vendor>/<series>/<model> ---------------------------------
+# 40 base model directories
+models:
+  base:
+    ByteDance/Ouro:
+      - Ouro-1.4B
+      - Ouro-1.4B-Thinking
+      - Ouro-2.6B
+      - Ouro-2.6B-Thinking
+    liquidai/LFM3:
+      - LFM3-1.7B-Base
+    NaturalScale/LoopTitan:
+      - LoopTitan-Looped-1.3B-A0.2B-Muon
+      - LoopTitan-MoE12-1.3B-A0.2B-Muon
+      - LoopTitan-MoE12-Revisit-1.3B-A0.3B-Muon
+      - LoopTitan-Unrolled-1.3B-A0.2B-Muon
+    openbmb/MiniCPM-1:
+      - MiniCPM-1B-sft-bf16
+      - MiniCPM-S-1B-sft
+    openbmb/MiniCPM-2:
+      - MiniCPM-2B-128k
+      - MiniCPM-2B-dpo-bf16
+      - MiniCPM-2B-sft-bf16
+    openbmb/MiniCPM-3:
+      - MiniCPM3-4B
+    openbmb/MiniCPM-4:
+      - MiniCPM4-0.5B
+      - MiniCPM4-8B
+      - MiniCPM4.1-8B
+    openbmb/MiniCPM-5:
+      - MiniCPM5-15B-A2.5B
+      - MiniCPM5-1B
+      - MiniCPM5-1B-Base
+      - MiniCPM5-2B
+    openbmb/MiniCPM-V:
+      - MiniCPM-Llama3-V-2_5
+      - MiniCPM-V-2
+      - MiniCPM-V-2_6
+      - MiniCPM-V-4
+      - MiniCPM-V-4.6
+      - MiniCPM-V-4.6-Thinking
+      - MiniCPM-V-4.7-1B
+      - MiniCPM-V-4_5
+    openbmb/MiniCPM-o:
+      - MiniCPM-o-2_6
+    openbmb/MiniCPM-OCR:
+      - MiniCPM-OCR-1.0
+      - MiniCPM-OCR-Jev
+    Qwen/Qwen2.5:
+      - Qwen2.5-1.5B
+    Recurloop:
+      - Recurloop-1.3B
+      - Recurloop-400M
+      - Recurloop-766M
+    sapientinc/HRM:
+      - HRM-Text-1B
+    tomg-group-umd/Huginn:
+      - huginn-0125
+    # NOTE: <vendor> is the Hugging Face repo owner that published the weights.
+    # LFM3 architecture is Liquid AI's; this checkpoint is a community
+    # training-free looped derivative (layers 8-11 run twice) published by
+    # "vaultpls", whose upstream base is LiquidAI/LFM3-1.7B-Base.
+    vaultpls/LFM3:
+      - LFM3-1.7B-Looped
+
+# Upstream provenance for checkpoints whose publisher != architecture owner.
+model_provenance:
+  vaultpls/LFM3/LFM3-1.7B-Looped:
+    architecture_owner: LiquidAI
+    publisher: vaultpls
+    upstream_base: LiquidAI/LFM3-1.7B-Base
+    modification: "training-free depth loop: layers 8-11 run twice at half residual step (24 -> 28 layers)"
+    hf_repo: vaultpls/LFM3-1.7B-Looped
+    license: lfm1.0
+  liquidai/LFM3/LFM3-1.7B-Base:
+    architecture_owner: LiquidAI
+    publisher: LiquidAI
+    upstream_base: null
+    modification: "official dense hybrid shortconv/attention base (24 layers)"
+    hf_repo: LiquidAI/LFM3-1.7B-Base
+    license: lfm1.0
+    weight_bytes: 3457635448
+    weight_sha256: 61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59
+    verified: "2026-12-06 17:52 (SHA256 OK after Xet fallback to plain HTTP)"
+
+# --- Derived models (fine-tuned / merged / souped) --------------------------
+# 16 derived Recurloop-766M checkpoints
+models_derived:
+  Recurloop-766M:
+    - Recurloop-766M-extteacher
+    - Recurloop-766M-gentle
+    - Recurloop-766M-sftonly
+    - Recurloop-766M-soup-sftonly-0.10
+    - Recurloop-766M-soup-sftonly-0.20
+    - Recurloop-766M-soup-sftonly-0.25
+    - Recurloop-766M-soup-sftonly-0.35
+    - Recurloop-766M-soup-sftonly-0.50
+    - Recurloop-766M-soup-stage3-a-0.25
+    - Recurloop-766M-soup-stage3-b-0.25
+    - Recurloop-766M-soup-synth-0.25
+    - Recurloop-766M-soup-synth-0.5
+    - Recurloop-766M-soup2-0.25-0.25
+    - Recurloop-766M-stage3-a
+    - Recurloop-766M-stage3-b
+    - Recurloop-766M-synth
+
+# --- Official benchmarks / eval assets --------------------------------------
+benches:
+  gsm8k: data/benches/gsm8k.jsonl
+  gsm8k_gold: data/benches/gsm8k_gold.jsonl
+  math500: data/benches/math500.jsonl
+  humanevalplus: data/benches/humanevalplus.jsonl
+  mbppplus: data/benches/mbppplus.jsonl
+  wikitext2_parquet: data/benches/wikitext-2-test.parquet
+  wikitext2_txt: data/benches/wikitext2-test.txt
+
+raw_datasets:
+  root: data/raw_datasets
+  # <org>--<dataset> parquet/jsonl caches
+
+# --- Zero-leak synthetic data factory ---------------------------------------
+synthesis:
+  root: data/synthesis
+  generated: data/synthesis/generated
+  templates: data/synthesis/templates
+  leak_probe: data/synthesis/leak_probe
+  reports: data/synthesis/reports
+  key_datasets:
+    cot_full: data/synthesis/generated/gen_cot_full.jsonl
+    stage2: data/synthesis/generated/gen_stage2.jsonl
+    stage3_cot: data/synthesis/generated/gen_stage3_cot.jsonl
+    stage3_formatmix: data/synthesis/generated/gen_stage3_cot_formatmix.jsonl
+    stage34_cot: data/synthesis/generated/gen_stage34_cot.jsonl
+    stage34_formatmix: data/synthesis/generated/gen_stage34_formatmix.jsonl
+    stage4_cot: data/synthesis/generated/gen_stage4_cot.jsonl
+    stage5_cot: data/synthesis/generated/gen_stage5_cot.jsonl
+    stage5_formatmix: data/synthesis/generated/gen_stage5_formatmix.jsonl
+
+# --- Run artifacts (checkpoints / adapters / logs / eval results) -----------
+runs:
+  root: runs
+  eval_results: runs/eval_results
+  logs: runs/logs
+  stage2: runs/stage2
+  pipelines: runs/pipelines
+  legacy: runs/legacy_2026-12-05
+  legacy_midtrain: runs/legacy_2026-12-05/midtrain
+  legacy_sft: runs/legacy_2026-12-05/sft
+  legacy_opd: runs/legacy_2026-12-05/opd
+  legacy_pretrain: runs/legacy_2026-12-05/pretrain
+  legacy_logs: runs/legacy_2026-12-05/logs
+  legacy_scripts: runs/legacy_2026-12-05/archive_scripts
+
+# --- Source lifecycle layout ------------------------------------------------
+src:
+  package: src/llm_lab
+  config: src/llm_lab/config.py
+  cli: src/llm_lab/cli.py
+  data: src/llm_lab/data
+  download: src/llm_lab/data/download
+  pretrain: src/llm_lab/pretrain
+  midtrain: src/llm_lab/midtrain
+  posttrain: src/llm_lab/posttrain
+  inference: src/llm_lab/inference
+  eval: src/llm_lab/eval
+  orchestration: src/llm_lab/orchestration
+  experiments: configs/experiments
+
+# --- Research papers kept locally (PDF + notes + BibTeX) -------------------
+papers:
+  root: papers
+  looped_actor: papers/looped_actor_2026
+  fprm: papers/fprm_2026
+
+# --- Third-party official repos ---------------------------------------------
+repos:
+  Recurloop: repos/Recurloop
+  LoopTitan: repos/LoopTitan
+  LoopedActor: repos/LoopedActor

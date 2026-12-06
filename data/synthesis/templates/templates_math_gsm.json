@@ -1,0 +1,347 @@
+[
+  {
+    "family": "add_two_groups",
+    "template": "Question: {name} has {a} red {item} and {b} blue {item}. How many {item} does {name} have in all?",
+    "solution": "Answer: {name} has {a} red {item} and {b} blue {item}. Add the two groups together: {a} + {b}. So the answer is {expr}.",
+    "answer_expr": "a+b",
+    "vars": {
+      "a": {"min": 2, "max": 99},
+      "b": {"min": 2, "max": 99},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 2
+  },
+  {
+    "family": "add_three_batches",
+    "template": "Question: {name} collected {a} {item} in the morning, {b} {item} at noon, and {c} {item} in the evening. How many {item} did {name} collect in total?",
+    "solution": "Answer: Add the morning batch {a} and the noon batch {b} to get {a} + {b}, then add the evening batch {c}. The total is {a} + {b} + {c}. So the answer is {expr}.",
+    "answer_expr": "a+b+c",
+    "vars": {
+      "a": {"min": 2, "max": 60},
+      "b": {"min": 2, "max": 60},
+      "c": {"min": 2, "max": 60},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 2
+  },
+  {
+    "family": "gave_away_remaining",
+    "template": "Question: {name} had {a} {item} and gave {b} of them to a friend. How many {item} does {name} have left?",
+    "solution": "Answer: {name} started with {a} {item} and gave away {b}. Subtract the given amount: {a} - {b}. So the answer is {expr}.",
+    "answer_expr": "a-b",
+    "vars": {
+      "a": {"min": 20, "max": 99},
+      "b": {"min": 2, "max": 19},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 2
+  },
+  {
+    "family": "boxes_times_each",
+    "template": "Question: {name} has {a} boxes and each box holds {b} {item}. How many {item} are there altogether?",
+    "solution": "Answer: There are {a} boxes with {b} {item} in each. Multiply the number of boxes by the amount per box: {a} * {b}. So the answer is {expr}.",
+    "answer_expr": "a*b",
+    "vars": {
+      "a": {"min": 2, "max": 20},
+      "b": {"min": 2, "max": 30},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 2
+  },
+  {
+    "family": "shelves_rows_items",
+    "template": "Question: {name} has a cabinet with {a} shelves. Each shelf has {b} rows and each row holds {c} {item}. How many {item} are in the cabinet?",
+    "solution": "Answer: Each shelf holds {b} * {c} {item}. With {a} shelves the total is {a} * {b} * {c}. So the answer is {expr}.",
+    "answer_expr": "a*b*c",
+    "vars": {
+      "a": {"min": 2, "max": 10},
+      "b": {"min": 2, "max": 10},
+      "c": {"min": 2, "max": 12},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "full_bags_division",
+    "template": "Question: {name} has {a} {item} and packs them into bags that hold {b} {item} each. How many full bags can {name} make?",
+    "solution": "Answer: Divide the {a} {item} into groups of {b}. The number of full bags is {a} // {b}, ignoring any leftover {item}. So the answer is {expr}.",
+    "answer_expr": "a//b",
+    "vars": {
+      "a": {"min": 20, "max": 99},
+      "b": {"min": 2, "max": 15},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 2
+  },
+  {
+    "family": "fill_next_box",
+    "template": "Question: {name} is putting {item} into boxes that hold {b} {item} each. Starting with {a} {item}, how many more {item} does {name} need to completely fill the next box after making as many full boxes as possible?",
+    "solution": "Answer: Dividing {a} by {b} leaves a remainder of {a} % {b} {item}. To fill the next box, {name} needs {b} - ({a} % {b}) more {item}. So the answer is {expr}.",
+    "answer_expr": "b-(a%b)",
+    "vars": {
+      "a": {"min": 20, "max": 99},
+      "b": {"min": 2, "max": 15},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "hourly_rate_total",
+    "template": "Question: {name} makes {a} {item} every hour. How many {item} does {name} make in {b} hours?",
+    "solution": "Answer: In one hour {name} makes {a} {item}. Over {b} hours the total is {a} * {b} {item}. So the answer is {expr}.",
+    "answer_expr": "a*b",
+    "vars": {
+      "a": {"min": 2, "max": 30},
+      "b": {"min": 2, "max": 24},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 2
+  },
+  {
+    "family": "minutes_rate_total",
+    "template": "Question: {name} can assemble {a} {item} every {b} minutes. At that rate, how many {item} can {name} assemble in {c} minutes?",
+    "solution": "Answer: {name} makes {a} {item} in {b} minutes, so the rate is {a} / {b} per minute. In {c} minutes the total is {a} * {c} // {b}. So the answer is {expr}.",
+    "answer_expr": "a*c//b",
+    "vars": {
+      "a": {"min": 2, "max": 20},
+      "b": {"min": 2, "max": 10},
+      "c": {"min": 10, "max": 120},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["widgets", "models", "kits", "units", "parts", "tools", "devices", "sets"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "compare_more_than",
+    "template": "Question: {name} has {a} {item} and {friend} has {b} {item}. How many more {item} does {name} have than {friend}?",
+    "solution": "Answer: {name} has {a} {item} and {friend} has {b} {item}. The difference is {a} - {b}. So the answer is {expr}.",
+    "answer_expr": "a-b",
+    "vars": {
+      "a": {"min": 20, "max": 99},
+      "b": {"min": 2, "max": 19},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "friend": ["Sam", "Ravi", "Ella", "Kai", "Mina", "Jonas", "Priya", "Felix"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 2
+  },
+  {
+    "family": "combine_then_share_loss",
+    "template": "Question: {name} has {a} {item} and {friend} has {b} {item}. They combine their {item} and then give {c} of them away. How many {item} remain?",
+    "solution": "Answer: Together they have {a} + {b} {item}. After giving away {c}, the remainder is {a} + {b} - {c}. So the answer is {expr}.",
+    "answer_expr": "a+b-c",
+    "vars": {
+      "a": {"min": 10, "max": 60},
+      "b": {"min": 10, "max": 60},
+      "c": {"min": 2, "max": 15},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "friend": ["Sam", "Ravi", "Ella", "Kai", "Mina", "Jonas", "Priya", "Felix"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "purchase_with_coupon",
+    "template": "Question: {name} buys {a} {item} that cost {b} coins each and uses a coupon worth {c} coins. How many coins does {name} pay?",
+    "solution": "Answer: The {a} {item} cost {a} * {b} coins. Subtract the {c} coin coupon to get {a} * {b} - {c}. So the answer is {expr}.",
+    "answer_expr": "a*b-c",
+    "vars": {
+      "a": {"min": 3, "max": 20},
+      "b": {"min": 3, "max": 15},
+      "c": {"min": 2, "max": 8},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["notebooks", "pens", "booklets", "folders", "journals", "bookmarks", "erasers", "rulers"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "share_after_adding",
+    "template": "Question: {name} has {a} {item} and finds {b} more. Then {name} splits all of them equally among {c} friends. How many {item} does each friend get?",
+    "solution": "Answer: After finding more, {name} has {a} + {b} {item}. Splitting them among {c} friends gives ({a} + {b}) // {c} {item} per friend. So the answer is {expr}.",
+    "answer_expr": "(a+b)//c",
+    "vars": {
+      "a": {"min": 20, "max": 99},
+      "b": {"min": 2, "max": 30},
+      "c": {"min": 2, "max": 10},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "twice_plus_extra",
+    "template": "Question: {name} has {a} {item}. {friend} has twice as many plus {b} extra {item}. How many {item} does {friend} have?",
+    "solution": "Answer: Twice the amount that {name} has is 2 * {a}. Adding {b} extra gives 2 * {a} + {b}. So the answer is {expr}.",
+    "answer_expr": "2*a+b",
+    "vars": {
+      "a": {"min": 2, "max": 50},
+      "b": {"min": 2, "max": 40},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "friend": ["Sam", "Ravi", "Ella", "Kai", "Mina", "Jonas", "Priya", "Felix"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 2
+  },
+  {
+    "family": "bought_then_lost",
+    "template": "Question: {name} had {a} {item}, bought {b} more at the market, and then lost {c} of them. How many {item} does {name} have now?",
+    "solution": "Answer: After buying, {name} has {a} + {b} {item}. Losing {c} leaves {a} + {b} - {c}. So the answer is {expr}.",
+    "answer_expr": "a+b-c",
+    "vars": {
+      "a": {"min": 20, "max": 99},
+      "b": {"min": 2, "max": 30},
+      "c": {"min": 2, "max": 15},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "packs_minus_used",
+    "template": "Question: {name} opened {a} packs, each containing {b} {item}, and then used {c} of the {item}. How many {item} are left?",
+    "solution": "Answer: The {a} packs contain {a} * {b} {item}. After using {c}, there are {a} * {b} - {c} left. So the answer is {expr}.",
+    "answer_expr": "a*b-c",
+    "vars": {
+      "a": {"min": 3, "max": 15},
+      "b": {"min": 3, "max": 15},
+      "c": {"min": 2, "max": 8},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "both_double_total",
+    "template": "Question: {name} has {a} {item} and {friend} has {b} {item}. If each of them doubles their own amount, how many {item} do they have together?",
+    "solution": "Answer: After doubling, {name} has 2 * {a} and {friend} has 2 * {b}. Together that is 2 * ({a} + {b}). So the answer is {expr}.",
+    "answer_expr": "2*(a+b)",
+    "vars": {
+      "a": {"min": 2, "max": 50},
+      "b": {"min": 2, "max": 50},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "friend": ["Sam", "Ravi", "Ella", "Kai", "Mina", "Jonas", "Priya", "Felix"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "boxes_shared_equally",
+    "template": "Question: {name} has {a} boxes with {b} {item} in each box. The {item} are shared equally among {c} friends. How many {item} does each friend receive?",
+    "solution": "Answer: There are {a} * {b} {item} in all. Dividing by {c} friends gives ({a} * {b}) // {c} {item} each. So the answer is {expr}.",
+    "answer_expr": "(a*b)//c",
+    "vars": {
+      "a": {"min": 5, "max": 20},
+      "b": {"min": 5, "max": 20},
+      "c": {"min": 2, "max": 10},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "remaining_points",
+    "template": "Question: {name} had {a} {item} and gave {b} of them away. Each remaining {item} is worth {c} points. How many points is the collection worth?",
+    "solution": "Answer: After giving some away, {name} has {a} - {b} {item}. Each is worth {c} points, so the value is ({a} - {b}) * {c}. So the answer is {expr}.",
+    "answer_expr": "(a-b)*c",
+    "vars": {
+      "a": {"min": 20, "max": 99},
+      "b": {"min": 2, "max": 19},
+      "c": {"min": 2, "max": 20},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "times_as_many_difference",
+    "template": "Question: {name} has {a} {item}. {friend} has {b} times as many {item} as {name}. How many more {item} does {friend} have than {name}?",
+    "solution": "Answer: {friend} has {b} * {a} {item}. The difference from the {a} {item} that {name} has is {b} * {a} - {a}, which equals {a} * ({b} - 1). So the answer is {expr}.",
+    "answer_expr": "a*(b-1)",
+    "vars": {
+      "a": {"min": 2, "max": 50},
+      "b": {"min": 2, "max": 9},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "friend": ["Sam", "Ravi", "Ella", "Kai", "Mina", "Jonas", "Priya", "Felix"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "two_item_cost_total",
+    "template": "Question: {name} buys {a} notebooks at {b} coins each and {c} pens at {d} coins each. How many coins does {name} spend in total?",
+    "solution": "Answer: The notebooks cost {a} * {b} coins and the pens cost {c} * {d} coins. The total is {a} * {b} + {c} * {d}. So the answer is {expr}.",
+    "answer_expr": "a*b+c*d",
+    "vars": {
+      "a": {"min": 2, "max": 20},
+      "b": {"min": 2, "max": 15},
+      "c": {"min": 2, "max": 20},
+      "d": {"min": 2, "max": 15},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "half_then_add",
+    "template": "Question: {name} had {a} {item} and gave half of them to a friend. Then {name} found {b} more {item}. How many {item} does {name} have now?",
+    "solution": "Answer: Half of {a} is {a} // 2. After finding {b} more, the total is {a} // 2 + {b}. So the answer is {expr}.",
+    "answer_expr": "a//2+b",
+    "vars": {
+      "a": {"min": 10, "max": 99},
+      "b": {"min": 2, "max": 40},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "goal_minus_production",
+    "template": "Question: {name} needs {a} {item} for a project. {name} makes {b} {item} each day for {c} days. How many more {item} are still needed?",
+    "solution": "Answer: In {c} days, {name} makes {b} * {c} {item}. The shortfall is {a} - {b} * {c}. So the answer is {expr}.",
+    "answer_expr": "a-b*c",
+    "vars": {
+      "a": {"min": 100, "max": 300},
+      "b": {"min": 2, "max": 8},
+      "c": {"min": 2, "max": 6},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  },
+  {
+    "family": "four_step_split",
+    "template": "Question: {name} starts with {a} {item}, buys {b} more, gives {c} to a friend, and then divides the rest equally into {d} groups. How many {item} are in each group?",
+    "solution": "Answer: After buying, {name} has {a} + {b} {item}. After giving {c} away, that becomes {a} + {b} - {c}. Dividing into {d} equal groups gives ({a} + {b} - {c}) // {d} per group. So the answer is {expr}.",
+    "answer_expr": "(a+b-c)//d",
+    "vars": {
+      "a": {"min": 20, "max": 99},
+      "b": {"min": 5, "max": 40},
+      "c": {"min": 2, "max": 15},
+      "d": {"min": 2, "max": 10},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 4
+  },
+  {
+    "family": "spent_over_two_days",
+    "template": "Question: {name} had {a} {item}. On the first day {name} used {b} of them and on the second day used {c} more. How many {item} are left?",
+    "solution": "Answer: After the first day {name} has {a} - {b} {item}. After the second day that is {a} - {b} - {c}. So the answer is {expr}.",
+    "answer_expr": "a-b-c",
+    "vars": {
+      "a": {"min": 50, "max": 99},
+      "b": {"min": 2, "max": 20},
+      "c": {"min": 2, "max": 20},
+      "name": ["Mia", "Leo", "Ava", "Noah", "Zoe", "Iris", "Owen", "Lily", "Theo", "Nora"],
+      "item": ["marbles", "stickers", "pencils", "cookies", "shells", "buttons", "cards", "beads"]
+    },
+    "steps": 3
+  }
+]

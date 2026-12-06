@@ -1,0 +1,44 @@
+# Generated artifacts & weights (large / reproducible)
+runs/
+models/
+experiments/
+cache/
+envs/
+
+# Large / generated data
+data/generated/
+data/synthesis/generated/
+data/raw_datasets/
+*.parquet
+
+# External binaries & third-party clones
+tools/
+repos/
+
+# Model weight & archive safety nets
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.zip
+*.tar.gz
+*.exe
+*.dll
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Logs / secrets / OS
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

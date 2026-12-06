@@ -1,0 +1,401 @@
+[
+  {
+    "family": "even_index_sum",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["sum_even_slots", "total_even_positions", "add_even_indices", "even_index_total"],
+      "arg": ["values"],
+      "description": ["return the sum of the elements at even zero-based positions in the given list"],
+      "example_in": ["[1, 2, 3, 4]"],
+      "example_out": ["4"],
+      "body": [
+        "return sum(values[::2])",
+        "total = 0\n    for i in range(0, len(values), 2):\n        total += values[i]\n    return total",
+        "return sum(v for i, v in enumerate(values) if i % 2 == 0)"
+      ]
+    },
+    "tests": [
+      {"in": "[1, 2, 3, 4]", "out": "4"},
+      {"in": "[]", "out": "0"},
+      {"in": "[7]", "out": "7"},
+      {"in": "[2, 5, 6, 9, 10]", "out": "18"}
+    ]
+  },
+  {
+    "family": "weighted_sum",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["weighted_sum", "sum_position_scaled", "indexed_total", "scale_and_sum"],
+      "arg": ["values"],
+      "description": ["return the weighted sum where the element at position i contributes (i + 1) times its value"],
+      "example_in": ["[1, 2, 3]"],
+      "example_out": ["14"],
+      "body": [
+        "return sum(v * (i + 1) for i, v in enumerate(values))",
+        "total = 0\n    for i, v in enumerate(values):\n        total += v * (i + 1)\n    return total"
+      ]
+    },
+    "tests": [
+      {"in": "[1, 2, 3]", "out": "14"},
+      {"in": "[]", "out": "0"},
+      {"in": "[5]", "out": "5"},
+      {"in": "[4, -1, 2]", "out": "8"}
+    ]
+  },
+  {
+    "family": "between_bounds",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["strict_between", "keep_in_range", "filter_between", "values_between"],
+      "arg": ["values, lo, hi"],
+      "description": ["return a list of the elements strictly greater than lo and strictly less than hi, preserving their original order"],
+      "example_in": ["[1, 5, 2, 8, 3], 2, 6"],
+      "example_out": ["[5, 3]"],
+      "body": [
+        "return [v for v in values if lo < v < hi]",
+        "kept = []\n    for v in values:\n        if lo < v < hi:\n            kept.append(v)\n    return kept"
+      ]
+    },
+    "tests": [
+      {"in": "[1, 5, 2, 8, 3], 2, 6", "out": "[5, 3]"},
+      {"in": "[1, 2, 3], 0, 5", "out": "[1, 2, 3]"},
+      {"in": "[4, 5], 5, 10", "out": "[]"},
+      {"in": "[-1, 0, 1], -2, 1", "out": "[-1, 0]"}
+    ]
+  },
+  {
+    "family": "count_target",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["count_equal", "count_occurrences", "how_many_equal", "tally_target"],
+      "arg": ["values, target"],
+      "description": ["return how many elements of the list are equal to the target"],
+      "example_in": ["[1, 2, 2, 3, 2], 2"],
+      "example_out": ["3"],
+      "body": [
+        "return values.count(target)",
+        "return sum(1 for v in values if v == target)",
+        "count = 0\n    for v in values:\n        if v == target:\n            count += 1\n    return count"
+      ]
+    },
+    "tests": [
+      {"in": "[1, 2, 2, 3, 2], 2", "out": "3"},
+      {"in": "[], 4", "out": "0"},
+      {"in": "['a', 'b', 'a'], 'a'", "out": "2"},
+      {"in": "[0, 0, 0], 1", "out": "0"}
+    ]
+  },
+  {
+    "family": "count_long_words",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["count_long_words", "tally_long_strings", "number_longer_than", "count_above_length"],
+      "arg": ["words, k"],
+      "description": ["return the number of words whose length is strictly greater than k"],
+      "example_in": ["['a', 'abc', 'xy', 'abcd'], 2"],
+      "example_out": ["2"],
+      "body": [
+        "return sum(1 for w in words if len(w) > k)",
+        "return len([w for w in words if len(w) > k])"
+      ]
+    },
+    "tests": [
+      {"in": "['a', 'abc', 'xy', 'abcd'], 2", "out": "2"},
+      {"in": "[], 3", "out": "0"},
+      {"in": "['hello', 'hi'], 0", "out": "2"},
+      {"in": "['cat', 'dog'], 3", "out": "0"}
+    ]
+  },
+  {
+    "family": "squeeze_repeats",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["squeeze_repeats", "collapse_runs", "dedupe_neighbours", "squeeze_duplicates"],
+      "arg": ["text"],
+      "description": ["return the string with each run of identical neighbouring characters replaced by a single character"],
+      "example_in": ["'aabbcccaa'"],
+      "example_out": ["'abca'"],
+      "body": [
+        "if not text:\n        return ''\n    out = [text[0]]\n    for c in text[1:]:\n        if c != out[-1]:\n            out.append(c)\n    return ''.join(out)",
+        "result = ''\n    for c in text:\n        if not result or c != result[-1]:\n            result += c\n    return result"
+      ]
+    },
+    "tests": [
+      {"in": "'aabbcccaa'", "out": "'abca'"},
+      {"in": "''", "out": "''"},
+      {"in": "'hello'", "out": "'helo'"},
+      {"in": "'xxxx'", "out": "'x'"}
+    ]
+  },
+  {
+    "family": "wrap_words",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["bracket_words", "wrap_each_word", "box_words", "square_words"],
+      "arg": ["text"],
+      "description": ["return the text with each whitespace-separated word enclosed in square brackets, joined by single spaces"],
+      "example_in": ["'hello brave world'"],
+      "example_out": ["'[hello] [brave] [world]'"],
+      "body": [
+        "return ' '.join('[' + w + ']' for w in text.split())",
+        "parts = []\n    for w in text.split():\n        parts.append('[' + w + ']')\n    return ' '.join(parts)"
+      ]
+    },
+    "tests": [
+      {"in": "'hello brave world'", "out": "'[hello] [brave] [world]'"},
+      {"in": "''", "out": "''"},
+      {"in": "'  one   two  '", "out": "'[one] [two]'"},
+      {"in": "'solo'", "out": "'[solo]'"}
+    ]
+  },
+  {
+    "family": "repeat_by_position",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["repeat_by_position", "expand_positions", "grow_characters", "stretch_letters"],
+      "arg": ["text"],
+      "description": ["return a string where the character at index i counting from one is repeated i times"],
+      "example_in": ["'abc'"],
+      "example_out": ["'abbccc'"],
+      "body": [
+        "return ''.join(c * (i + 1) for i, c in enumerate(text))",
+        "out = []\n    for i, c in enumerate(text, 1):\n        out.append(c * i)\n    return ''.join(out)"
+      ]
+    },
+    "tests": [
+      {"in": "'abc'", "out": "'abbccc'"},
+      {"in": "''", "out": "''"},
+      {"in": "'xy'", "out": "'xyy'"},
+      {"in": "'A'", "out": "'A'"}
+    ]
+  },
+  {
+    "family": "sum_keys_values",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["sum_selected_values", "total_keyed_values", "sum_lookup", "add_values_for_keys"],
+      "arg": ["data, keys"],
+      "description": ["return the sum of the dictionary values associated with the given keys, ignoring keys that are absent"],
+      "example_in": ["{'a': 3, 'b': 5, 'c': 1}, ['a', 'c', 'z']"],
+      "example_out": ["4"],
+      "body": [
+        "return sum(data.get(k, 0) for k in keys)",
+        "total = 0\n    for k in keys:\n        total += data.get(k, 0)\n    return total"
+      ]
+    },
+    "tests": [
+      {"in": "{'a': 3, 'b': 5, 'c': 1}, ['a', 'c', 'z']", "out": "4"},
+      {"in": "{'x': 10}, []", "out": "0"},
+      {"in": "{}, ['a']", "out": "0"},
+      {"in": "{'p': 2, 'q': 4}, ['p', 'q', 'p']", "out": "8"}
+    ]
+  },
+  {
+    "family": "group_by_length",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["group_by_length", "bucket_words_by_size", "words_by_length", "length_groups"],
+      "arg": ["words"],
+      "description": ["return a dictionary mapping each word length to the list of words of that length, in input order"],
+      "example_in": ["['a', 'to', 'be', 'cat']"],
+      "example_out": ["{1: ['a'], 2: ['to', 'be'], 3: ['cat']}"],
+      "body": [
+        "groups = {}\n    for w in words:\n        groups.setdefault(len(w), []).append(w)\n    return groups",
+        "groups = {}\n    for w in words:\n        n = len(w)\n        if n not in groups:\n            groups[n] = []\n        groups[n].append(w)\n    return groups"
+      ]
+    },
+    "tests": [
+      {"in": "['a', 'to', 'be', 'cat']", "out": "{1: ['a'], 2: ['to', 'be'], 3: ['cat']}"},
+      {"in": "[]", "out": "{}"},
+      {"in": "['xx', 'yy']", "out": "{2: ['xx', 'yy']}"},
+      {"in": "['one', 'a', 'two']", "out": "{3: ['one', 'two'], 1: ['a']}"}
+    ]
+  },
+  {
+    "family": "fill_defaults",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["apply_defaults", "fill_missing", "merge_with_defaults", "complete_settings"],
+      "arg": ["settings, defaults"],
+      "description": ["return a new dictionary containing all entries of settings, with missing keys from defaults filled in"],
+      "example_in": ["{'a': 1}, {'a': 9, 'b': 2}"],
+      "example_out": ["{'a': 1, 'b': 2}"],
+      "body": [
+        "result = dict(defaults)\n    result.update(settings)\n    return result",
+        "return {**defaults, **settings}"
+      ]
+    },
+    "tests": [
+      {"in": "{'a': 1}, {'a': 9, 'b': 2}", "out": "{'a': 1, 'b': 2}"},
+      {"in": "{}, {'x': 1}", "out": "{'x': 1}"},
+      {"in": "{'x': 5}, {}", "out": "{'x': 5}"},
+      {"in": "{'b': 2}, {'a': 1, 'b': 3, 'c': 4}", "out": "{'a': 1, 'b': 2, 'c': 4}"}
+    ]
+  },
+  {
+    "family": "cumulative_totals",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["running_totals", "cumulative_sums", "build_prefix_sums", "partial_totals"],
+      "arg": ["values"],
+      "description": ["return a list of the running totals after adding each element in order"],
+      "example_in": ["[1, 2, 3]"],
+      "example_out": ["[1, 3, 6]"],
+      "body": [
+        "out = []\n    running = 0\n    for v in values:\n        running += v\n        out.append(running)\n    return out",
+        "from itertools import accumulate\n    return list(accumulate(values))"
+      ]
+    },
+    "tests": [
+      {"in": "[1, 2, 3]", "out": "[1, 3, 6]"},
+      {"in": "[]", "out": "[]"},
+      {"in": "[5]", "out": "[5]"},
+      {"in": "[2, -1, 4]", "out": "[2, 1, 5]"}
+    ]
+  },
+  {
+    "family": "stop_at_limit",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["count_until_exceeded", "steps_past_limit", "consume_until_limit", "elements_to_exceed"],
+      "arg": ["values, limit"],
+      "description": ["return the number of list elements needed for the running sum to become strictly greater than limit, or the length of the list if that never happens"],
+      "example_in": ["[2, 3, 4], 5"],
+      "example_out": ["3"],
+      "body": [
+        "total = 0\n    for i, v in enumerate(values, 1):\n        total += v\n        if total > limit:\n            return i\n    return len(values)",
+        "count = 0\n    total = 0\n    for v in values:\n        total += v\n        count += 1\n        if total > limit:\n            break\n    return count"
+      ]
+    },
+    "tests": [
+      {"in": "[2, 3, 4], 5", "out": "3"},
+      {"in": "[], 10", "out": "0"},
+      {"in": "[1, 1, 1], 10", "out": "3"},
+      {"in": "[5, 5, 5], 0", "out": "1"}
+    ]
+  },
+  {
+    "family": "largest_magnitude",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["largest_magnitude", "biggest_absolute", "max_abs_value", "pick_by_magnitude"],
+      "arg": ["values"],
+      "description": ["return the element whose absolute value is largest, returning the first such element when there is a tie, or None for an empty list"],
+      "example_in": ["[-3, 2, 5, -5]"],
+      "example_out": ["5"],
+      "body": [
+        "if not values:\n        return None\n    return max(values, key=abs)",
+        "best = values[0] if values else None\n    for v in values[1:]:\n        if abs(v) > abs(best):\n            best = v\n    return best"
+      ]
+    },
+    "tests": [
+      {"in": "[-3, 2, 5, -5]", "out": "5"},
+      {"in": "[]", "out": "None"},
+      {"in": "[1, -7, 4]", "out": "-7"},
+      {"in": "[0, 0]", "out": "0"}
+    ]
+  },
+  {
+    "family": "span_min_max",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["value_span", "max_min_gap", "range_of_values", "spread"],
+      "arg": ["values"],
+      "description": ["return the difference between the largest and smallest elements, or zero for an empty list"],
+      "example_in": ["[4, 1, 9, 3]"],
+      "example_out": ["8"],
+      "body": [
+        "if not values:\n        return 0\n    return max(values) - min(values)",
+        "return max(values) - min(values) if values else 0"
+      ]
+    },
+    "tests": [
+      {"in": "[4, 1, 9, 3]", "out": "8"},
+      {"in": "[]", "out": "0"},
+      {"in": "[7]", "out": "0"},
+      {"in": "[-2, 3, -5]", "out": "8"}
+    ]
+  },
+  {
+    "family": "sort_by_abs",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["sort_by_magnitude", "ordered_by_abs", "magnitude_sort", "abs_sorted"],
+      "arg": ["values"],
+      "description": ["return the list sorted by absolute value in ascending order, keeping original order for ties"],
+      "example_in": ["[3, -1, 2, -3]"],
+      "example_out": ["[-1, 2, 3, -3]"],
+      "body": [
+        "return sorted(values, key=abs)",
+        "out = list(values)\n    out.sort(key=abs)\n    return out"
+      ]
+    },
+    "tests": [
+      {"in": "[3, -1, 2, -3]", "out": "[-1, 2, 3, -3]"},
+      {"in": "[]", "out": "[]"},
+      {"in": "[5, 1, 3]", "out": "[1, 3, 5]"},
+      {"in": "[-2, 2, -1]", "out": "[-1, -2, 2]"}
+    ]
+  },
+  {
+    "family": "same_parity",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["all_same_parity", "uniform_parity", "same_evenness", "parity_matches"],
+      "arg": ["values"],
+      "description": ["return True if all the integers in the list have the same parity, otherwise False, with an empty or one-element list returning True"],
+      "example_in": ["[2, 4, 6]"],
+      "example_out": ["True"],
+      "body": [
+        "if not values:\n        return True\n    return all(v % 2 == values[0] % 2 for v in values)",
+        "if len(values) < 2:\n        return True\n    first = values[0] % 2\n    return all(v % 2 == first for v in values[1:])"
+      ]
+    },
+    "tests": [
+      {"in": "[2, 4, 6]", "out": "True"},
+      {"in": "[1, 2]", "out": "False"},
+      {"in": "[]", "out": "True"},
+      {"in": "[7]", "out": "True"},
+      {"in": "[-3, -1, 5]", "out": "True"}
+    ]
+  },
+  {
+    "family": "digits_to_int",
+    "prompt_template": "Write a Python function {fname}({arg}) that {description}. For example, {fname}({example_in}) == {example_out}.",
+    "solution_template": "def {fname}({arg}):\n    {body}\n",
+    "vars": {
+      "fname": ["digits_to_number", "assemble_digits", "concatenate_digits", "build_integer"],
+      "arg": ["digits"],
+      "description": ["return the integer formed by concatenating the given decimal digits in order, with an empty list giving zero"],
+      "example_in": ["[1, 2, 3]"],
+      "example_out": ["123"],
+      "body": [
+        "result = 0\n    for d in digits:\n        result = result * 10 + d\n    return result",
+        "if not digits:\n        return 0\n    return int(''.join(str(d) for d in digits))"
+      ]
+    },
+    "tests": [
+      {"in": "[1, 2, 3]", "out": "123"},
+      {"in": "[]", "out": "0"},
+      {"in": "[0, 0, 7]", "out": "7"},
+      {"in": "[9, 0, 5]", "out": "905"}
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+# Runtime dependencies (pinned to the verified `recurloop` env as of 2026-12-06)
+numpy>=2.0
+torch>=2.6
+transformers>=4.57
+datasets>=3.6
+accelerate>=1.15
+safetensors>=0.5
+huggingface_hub>=0.36
+peft>=0.21
+trl>=0.29
+pyyaml>=6.0
+
+# Optional
+# lm-eval>=0.4.13
+# pytest>=8
+# nbformat>=5

@@ -1,0 +1,258 @@
+[
+  {
+    "family": "mul_then_subtract_parts",
+    "template": "Question: A workshop needs {c} parts. It produces {a} parts per hour for {b} hours. How many more parts are still needed?",
+    "solution": "Answer: In {b} hours the workshop makes {a} * {b} = {p} parts. The number still needed is {c} - {p} = {expr}. So the answer is {expr}.",
+    "answer_expr": "c - a*b",
+    "vars": {
+      "a": {"min": 3, "max": 12},
+      "b": {"min": 2, "max": 9},
+      "c": {"min": 150, "max": 300},
+      "p": {"derive": "a*b"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "add_then_multiply_seats",
+    "template": "Question: A hall has {a} rows of chairs in front of the stage and {b} rows behind it. Each row seats {c} people. How many seats are in the hall?",
+    "solution": "Answer: The hall has {a} + {b} = {s} rows. With {c} seats per row the total is {s} * {c} = {expr}. So the answer is {expr}.",
+    "answer_expr": "(a+b)*c",
+    "vars": {
+      "a": {"min": 2, "max": 20},
+      "b": {"min": 2, "max": 20},
+      "c": {"min": 2, "max": 9},
+      "s": {"derive": "a+b"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "multiply_then_add_jars",
+    "template": "Question: A shop receives {a} boxes with {b} jars in each box, plus {c} loose jars. How many jars arrive in total?",
+    "solution": "Answer: The boxes hold {a} * {b} = {p} jars. Adding the loose jars gives {p} + {c} = {expr}. So the answer is {expr}.",
+    "answer_expr": "a*b + c",
+    "vars": {
+      "a": {"min": 2, "max": 12},
+      "b": {"min": 2, "max": 10},
+      "c": {"min": 5, "max": 40},
+      "p": {"derive": "a*b"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "divide_packs_equally",
+    "template": "Question: {t} muffins are shared equally among {k} trays. How many muffins are on each tray?",
+    "solution": "Answer: Each tray gets {t} / {k} = {expr} muffins. So the answer is {expr}.",
+    "answer_expr": "t//k",
+    "vars": {
+      "k": {"min": 2, "max": 10},
+      "per": {"min": 3, "max": 15},
+      "t": {"derive": "k*per"}
+    },
+    "steps": 2
+  },
+  {
+    "family": "budget_remaining",
+    "template": "Question: Nora has {c} dollars. She buys {a} notebooks at {b} dollars each. How much money does she have left?",
+    "solution": "Answer: The notebooks cost {a} * {b} = {p} dollars. Subtracting from her money gives {c} - {p} = {expr} dollars. So the answer is {expr}.",
+    "answer_expr": "c - a*b",
+    "vars": {
+      "a": {"min": 3, "max": 15},
+      "b": {"min": 2, "max": 8},
+      "c": {"min": 150, "max": 300},
+      "p": {"derive": "a*b"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "daily_rate_remaining",
+    "template": "Question: A reservoir holds {s} liters of water. Each day {r} liters evaporate. After {d} days, how many liters remain?",
+    "solution": "Answer: Over {d} days, {r} * {d} = {p} liters evaporate. The amount remaining is {s} - {p} = {expr} liters. So the answer is {expr}.",
+    "answer_expr": "s - r*d",
+    "vars": {
+      "r": {"min": 5, "max": 20},
+      "d": {"min": 2, "max": 7},
+      "s": {"min": 200, "max": 400},
+      "p": {"derive": "r*d"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "three_day_total",
+    "template": "Question: A runner covers {a} km on Friday, {b} km on Saturday, and {c} km on Sunday. What is the total distance run?",
+    "solution": "Answer: Friday and Saturday together are {a} + {b} = {s} km. Adding Sunday gives {s} + {c} = {expr} km. So the answer is {expr}.",
+    "answer_expr": "a+b+c",
+    "vars": {
+      "a": {"min": 10, "max": 40},
+      "b": {"min": 10, "max": 40},
+      "c": {"min": 10, "max": 40},
+      "s": {"derive": "a+b"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "comparison_difference",
+    "template": "Question: Ali scored {a} points and Bo scored {b} points. How many more points did Ali score than Bo?",
+    "solution": "Answer: Subtracting Bo's score from Ali's gives {a} - {b} = {expr} points. So the answer is {expr}.",
+    "answer_expr": "a - b",
+    "vars": {
+      "a": {"min": 50, "max": 120},
+      "b": {"min": 10, "max": 49}
+    },
+    "steps": 2
+  },
+  {
+    "family": "comparison_multiple",
+    "template": "Question: A large tank holds {a} liters and a small tank holds {b} liters. How many times as much does the large tank hold?",
+    "solution": "Answer: Dividing the large capacity by the small one gives {a} / {b} = {expr}. So the answer is {expr}.",
+    "answer_expr": "a//b",
+    "vars": {
+      "k": {"min": 2, "max": 9},
+      "b": {"min": 3, "max": 12},
+      "a": {"derive": "k*b"}
+    },
+    "steps": 2
+  },
+  {
+    "family": "percent_discount_ten",
+    "template": "Question: A jacket costs {a} dollars. A coupon takes 10% off the price. What is the sale price?",
+    "solution": "Answer: Ten percent of {a} is found by {a} * 10 = {q}, then {q} / 100 = {d} dollars. Subtracting the discount gives {a} - {d} = {expr} dollars. So the answer is {expr}.",
+    "answer_expr": "a - a//10",
+    "vars": {
+      "x": {"min": 2, "max": 30},
+      "a": {"derive": "10*x"},
+      "q": {"derive": "a*10"},
+      "d": {"derive": "x"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "percent_of_total_twenty",
+    "template": "Question: A school has {t} students. Twenty percent of them walk to school. How many students walk?",
+    "solution": "Answer: Twenty percent of {t} is found by {t} * 20 = {q}, then {q} / 100 = {p} students. So the answer is {expr}.",
+    "answer_expr": "t*20//100",
+    "vars": {
+      "x": {"min": 3, "max": 25},
+      "t": {"derive": "10*x"},
+      "q": {"derive": "t*20"},
+      "p": {"derive": "2*x"}
+    },
+    "steps": 2
+  },
+  {
+    "family": "change_from_purchase",
+    "template": "Question: Owen buys {a} tool kits at {b} dollars each and pays with {c} dollars. How much change does he get?",
+    "solution": "Answer: The kits cost {a} * {b} = {p} dollars. His change is {c} - {p} = {expr} dollars. So the answer is {expr}.",
+    "answer_expr": "c - a*b",
+    "vars": {
+      "a": {"min": 3, "max": 10},
+      "b": {"min": 5, "max": 15},
+      "c": {"min": 200, "max": 400},
+      "p": {"derive": "a*b"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "box_plus_loose_minus_gift",
+    "template": "Question: A baker packs {a} boxes with {b} rolls each and bakes {c} extra rolls. She gives {d} rolls to a neighbor. How many rolls does she keep?",
+    "solution": "Answer: The boxes hold {a} * {b} = {p} rolls. With the extras she has {p} + {c} = {q} rolls. After giving away {d}, she keeps {q} - {d} = {expr} rolls. So the answer is {expr}.",
+    "answer_expr": "a*b + c - d",
+    "vars": {
+      "a": {"min": 3, "max": 10},
+      "b": {"min": 3, "max": 10},
+      "c": {"min": 10, "max": 30},
+      "d": {"min": 2, "max": 10},
+      "p": {"derive": "a*b"},
+      "q": {"derive": "a*b+c"}
+    },
+    "steps": 4
+  },
+  {
+    "family": "hourly_pay_with_bonus",
+    "template": "Question: A worker earns {r} dollars per hour and works {h} hours, then receives a {bonus}-dollar bonus. What is the total pay?",
+    "solution": "Answer: The wages are {r} * {h} = {p} dollars. Adding the bonus gives {p} + {bonus} = {expr} dollars. So the answer is {expr}.",
+    "answer_expr": "r*h + bonus",
+    "vars": {
+      "r": {"min": 8, "max": 20},
+      "h": {"min": 3, "max": 8},
+      "bonus": {"min": 10, "max": 50},
+      "p": {"derive": "r*h"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "distance_remaining",
+    "template": "Question: A train travels at {s} km per hour for {t} hours on a {D} km route. How many kilometers remain?",
+    "solution": "Answer: The train covers {s} * {t} = {p} km. The distance remaining is {D} - {p} = {expr} km. So the answer is {expr}.",
+    "answer_expr": "D - s*t",
+    "vars": {
+      "s": {"min": 30, "max": 60},
+      "t": {"min": 2, "max": 6},
+      "D": {"min": 400, "max": 700},
+      "p": {"derive": "s*t"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "half_then_add",
+    "template": "Question: A library has {a} books. Half of them are fiction. A donor then adds {b} more fiction books. How many fiction books are there now?",
+    "solution": "Answer: Half of {a} is {a} / 2 = {x} books. After the donation there are {x} + {b} = {expr} books. So the answer is {expr}.",
+    "answer_expr": "a//2 + b",
+    "vars": {
+      "x": {"min": 4, "max": 30},
+      "a": {"derive": "2*x"},
+      "b": {"min": 5, "max": 25}
+    },
+    "steps": 3
+  },
+  {
+    "family": "double_then_subtract",
+    "template": "Question: A team scored {a} goals in the first half and twice that many in the second half. They conceded {b} goals overall. What is their goal difference?",
+    "solution": "Answer: The second half brought {a} * 2 = {d} goals. Their total scored was {a} + {d} = {t} goals. Subtracting conceded goals gives {t} - {b} = {expr}. So the answer is {expr}.",
+    "answer_expr": "3*a - b",
+    "vars": {
+      "a": {"min": 10, "max": 40},
+      "b": {"min": 5, "max": 20},
+      "d": {"derive": "2*a"},
+      "t": {"derive": "3*a"}
+    },
+    "steps": 4
+  },
+  {
+    "family": "equal_payments",
+    "template": "Question: A sofa costs {t} dollars and is paid for in {k} equal monthly payments. How much is each payment?",
+    "solution": "Answer: Dividing the price by the number of payments gives {t} / {k} = {expr} dollars. So the answer is {expr}.",
+    "answer_expr": "t//k",
+    "vars": {
+      "m": {"min": 20, "max": 90},
+      "k": {"min": 3, "max": 6},
+      "t": {"derive": "k*m"}
+    },
+    "steps": 2
+  },
+  {
+    "family": "aisle_shelf_crates",
+    "template": "Question: A warehouse has {a} aisles, each with {b} shelves, and each shelf holds {c} crates. How many crates are stored in the warehouse?",
+    "solution": "Answer: The aisles hold {a} * {b} = {p} shelves. Each shelf holds {c} crates, so there are {p} * {c} = {expr} crates. So the answer is {expr}.",
+    "answer_expr": "a*b*c",
+    "vars": {
+      "a": {"min": 2, "max": 6},
+      "b": {"min": 2, "max": 5},
+      "c": {"min": 2, "max": 4},
+      "p": {"derive": "a*b"}
+    },
+    "steps": 3
+  },
+  {
+    "family": "printer_two_stage",
+    "template": "Question: A printer prints {r} pages per minute. It runs for {d} minutes, then prints {extra} more pages. How many pages did it print in total?",
+    "solution": "Answer: In {d} minutes it prints {r} * {d} = {p} pages. Adding the extra pages gives {p} + {extra} = {expr} pages. So the answer is {expr}.",
+    "answer_expr": "r*d + extra",
+    "vars": {
+      "r": {"min": 10, "max": 30},
+      "d": {"min": 2, "max": 5},
+      "extra": {"min": 5, "max": 40},
+      "p": {"derive": "r*d"}
+    },
+    "steps": 3
+  }
+]

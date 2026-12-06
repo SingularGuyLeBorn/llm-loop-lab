@@ -1,0 +1,16 @@
+id: fprm_2026
+title: "Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers"
+arxiv: "2606.18206"
+published: "2026-06-16"
+authors:
+  - Sajad Movahedi
+  - Vera Milovanović
+  - Shlomo Libo Feigin
+  - Alexander Theus
+  - Thomas Hofmann
+  - Valentina Boeva
+  - T. Konstantin Rusch
+pdf: papers/fprm_2026/paper.pdf
+notes: papers/fprm_2026/notes.md
+tags: [looped-transformer, fixed-point, pre-norm, residual-scaling, halting, reasoning]
+used_by: looped_actor_2026

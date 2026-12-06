@@ -1,0 +1,728 @@
+[
+  {
+    "family": "chain_money_earn_spend",
+    "category": "multi_step_chain",
+    "description": "Five-step running balance: start, earn, spend, earn, spend.",
+    "answer_method": "Running integer balance s+a-b+c-d, evaluated exactly in Python.",
+    "template": "{name} starts the week with {s} dollars. On Monday {name} earns {a} dollars delivering groceries. On Tuesday {name} spends {b} dollars on bus fare and lunch. On Wednesday {name} earns {c} dollars helping a neighbor move. On Thursday {name} spends {d} dollars on a used book. How many dollars does {name} have left at the end of Thursday?",
+    "steps": [
+      "{name} starts with {s} dollars.",
+      "After earning {a} dollars on Monday: {s} + {a} = {v1} dollars.",
+      "After spending {b} dollars on Tuesday: {v1} - {b} = {v2} dollars.",
+      "After earning {c} dollars on Wednesday: {v2} + {c} = {v3} dollars.",
+      "After spending {d} dollars on Thursday: {v3} - {d} = {ans} dollars."
+    ],
+    "answer_expr": "ans",
+    "check": "ans >= 0",
+    "vars": {
+      "name": ["Maya", "Leo", "Ivy", "Sam", "Nora", "Eli", "Rosa", "Dean", "Tara", "Owen", "Lena", "Milo", "Ada", "Nate", "Zoe", "Hugo", "June", "Theo", "Rita", "Caleb"],
+      "s": {"min": 45, "max": 120},
+      "a": {"min": 8, "max": 40},
+      "b": {"min": 6, "max": 30},
+      "c": {"min": 8, "max": 35},
+      "d": {"min": 4, "max": 25},
+      "v1": {"derive": "s + a"},
+      "v2": {"derive": "v1 - b"},
+      "v3": {"derive": "v2 + c"},
+      "ans": {"derive": "v3 - d"}
+    }
+  },
+  {
+    "family": "chain_inventory_restock_sell",
+    "category": "multi_step_chain",
+    "description": "Four-step stock ledger with a delivery, sales, a return and more sales.",
+    "answer_method": "Running integer ledger s+a-b+c-d, evaluated exactly in Python.",
+    "template": "A kiosk opens with {s} {item} on the shelf. Before noon a supplier drops off {a} more. By 3 p.m. the staff has sold {b} {item}. In the evening a customer returns {c} unopened {item}. The kiosk then sells {d} more before closing. How many {item} are on the shelf at closing?",
+    "steps": [
+      "Start with {s} {item}.",
+      "After the delivery: {s} + {a} = {v1} {item}.",
+      "After the afternoon sales: {v1} - {b} = {v2} {item}.",
+      "After the customer return: {v2} + {c} = {v3} {item}.",
+      "After the evening sales: {v3} - {d} = {ans} {item}."
+    ],
+    "answer_expr": "ans",
+    "check": "ans >= 0",
+    "vars": {
+      "item": ["notebooks", "candles", "water bottles", "phone cases", "keychains", "postcards"],
+      "s": {"min": 60, "max": 200},
+      "a": {"min": 20, "max": 80},
+      "b": {"min": 30, "max": 90},
+      "c": {"min": 2, "max": 15},
+      "d": {"min": 10, "max": 50},
+      "v1": {"derive": "s + a"},
+      "v2": {"derive": "v1 - b"},
+      "v3": {"derive": "v2 + c"},
+      "ans": {"derive": "v3 - d"}
+    }
+  },
+  {
+    "family": "chain_reading_remaining",
+    "category": "multi_step_chain",
+    "description": "Pages read over three days, second day defined relative to the first, then remaining pages.",
+    "answer_method": "Total read = a + (a+d1) + w; remaining = T - total, exact integers.",
+    "template": "{name} has a {T}-page book to finish this week. On Monday {name} reads {a} pages. On Tuesday {name} reads {d1} more pages than on Monday. On Wednesday {name} reads {w} pages. How many pages are left to read?",
+    "steps": [
+      "Monday's pages: {a}.",
+      "Tuesday's pages: {a} + {d1} = {tue}.",
+      "Pages read in the three days: {a} + {tue} + {w} = {tot}.",
+      "Pages left: {T} - {tot} = {ans}."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "name": ["Maya", "Leo", "Ivy", "Sam", "Nora", "Eli", "Rosa", "Dean", "Tara", "Owen", "Lena", "Milo", "Ada", "Nate", "Zoe", "Hugo", "June", "Theo", "Rita", "Caleb"],
+      "T": {"min": 200, "max": 500},
+      "a": {"min": 20, "max": 60},
+      "d1": {"min": 5, "max": 25},
+      "w": {"min": 15, "max": 50},
+      "tue": {"derive": "a + d1"},
+      "tot": {"derive": "a + tue + w"},
+      "ans": {"derive": "T - tot"}
+    }
+  },
+  {
+    "family": "chain_temperature_swings",
+    "category": "multi_step_chain",
+    "description": "Temperature changes across a day, mixing rises and falls; answer may be negative.",
+    "answer_method": "Signed four-step sum t0+r1-d1+r2-d2, exact integers.",
+    "template": "At 6 a.m. the temperature in {city} is {t0} degrees Celsius. By noon it has risen {r1} degrees. A cold front drops it {d1} degrees by 4 p.m. A heater raises it {r2} degrees by 8 p.m. Overnight the temperature falls {d2} degrees. What is the temperature at dawn?",
+    "steps": [
+      "Start at {t0} degrees. A rise adds and a fall subtracts.",
+      "After the noon rise: {t0} + {r1} = {v1} degrees.",
+      "After the cold front: {v1} - {d1} = {v2} degrees.",
+      "After the heater: {v2} + {r2} = {v3} degrees.",
+      "After the overnight fall: {v3} - {d2} = {ans} degrees."
+    ],
+    "answer_expr": "ans",
+    "check": "-30 <= ans <= 40",
+    "vars": {
+      "city": ["Denver", "Oslo", "Kyoto", "Quito", "Praha", "Perth", "Halifax", "Nairobi", "Tulsa", "Bergen"],
+      "t0": {"min": 2, "max": 18},
+      "r1": {"min": 3, "max": 12},
+      "d1": {"min": 2, "max": 10},
+      "r2": {"min": 2, "max": 8},
+      "d2": {"min": 3, "max": 12},
+      "v1": {"derive": "t0 + r1"},
+      "v2": {"derive": "v1 - d1"},
+      "v3": {"derive": "v2 + r2"},
+      "ans": {"derive": "v3 - d2"}
+    }
+  },
+  {
+    "family": "compare_transfer_gap",
+    "category": "compare_arithmetic",
+    "description": "Two quantities, a transfer between them, then the absolute gap afterwards.",
+    "answer_method": "After the transfer the holdings are a-k and b+k; gap = abs(a-k-(b+k)), exact.",
+    "template": "{A} has {a} stickers and {B} has {b} stickers. {A} gives {k} stickers to {B}. After the trade, how many more stickers does the child with the larger collection have than the other child?",
+    "steps": [
+      "After the trade, {A} has {a} - {k} = {a2} stickers.",
+      "{B} now has {b} + {k} = {b2} stickers.",
+      "The larger collection has {hi} and the smaller has {lo}.",
+      "The gap is {hi} - {lo} = {ans} stickers."
+    ],
+    "answer_expr": "ans",
+    "check": "ans >= 2",
+    "vars": {
+      "A": ["Maya", "Leo", "Ivy", "Sam", "Nora", "Eli", "Rosa", "Dean", "Tara", "Owen", "Lena", "Milo", "Ada", "Nate", "Zoe", "Hugo"],
+      "B": ["June", "Theo", "Rita", "Caleb", "Faye", "Omar", "Luz", "Piet", "Anya", "Ben", "Cleo", "Dev", "Esme", "Finn", "Gia", "Hana"],
+      "a": {"min": 30, "max": 90},
+      "b": {"min": 10, "max": 60},
+      "k": {"min": 5, "max": 25},
+      "a2": {"derive": "a - k"},
+      "b2": {"derive": "b + k"},
+      "hi": {"derive": "max(a2, b2)"},
+      "lo": {"derive": "min(a2, b2)"},
+      "ans": {"derive": "hi - lo"}
+    }
+  },
+  {
+    "family": "compare_twice_plus_total",
+    "category": "compare_arithmetic",
+    "description": "One quantity is m more than twice the other; ask for the combined total.",
+    "answer_method": "B = 2a+m, total = a + (2a+m) = 3a+m, exact.",
+    "template": "{B} has {m} more than twice as many {item} as {A}. {A} has {a} {item}. How many {item} do the two children have altogether?",
+    "steps": [
+      "Twice {A}'s count is 2 * {a} = {tw}.",
+      "{B}'s count is {tw} + {m} = {bc}.",
+      "Together they have {a} + {bc} = {ans} {item}."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "A": ["Maya", "Leo", "Ivy", "Sam", "Nora", "Eli", "Rosa", "Dean", "Tara", "Owen"],
+      "B": ["June", "Theo", "Rita", "Caleb", "Faye", "Omar", "Luz", "Piet", "Anya", "Ben"],
+      "item": ["marbles", "trading cards", "coins", "stamps", "shells"],
+      "a": {"min": 8, "max": 40},
+      "m": {"min": 3, "max": 15},
+      "tw": {"derive": "2 * a"},
+      "bc": {"derive": "tw + m"},
+      "ans": {"derive": "a + bc"}
+    }
+  },
+  {
+    "family": "compare_ratio_shares",
+    "category": "compare_arithmetic",
+    "description": "Split a total in a two-part ratio and report the larger share.",
+    "answer_method": "Total parts r1+r2, one part = T/(r1+r2), larger share = max(r1,r2)*part, exact integers.",
+    "template": "A prize of {T} dollars is shared between two winners in the ratio {r1} to {r2}. How many dollars does the winner with the larger share receive?",
+    "steps": [
+      "The ratio uses {r1} + {r2} = {parts} equal parts.",
+      "Each part is worth {T} / {parts} = {m} dollars.",
+      "The larger share is {rmax} parts: {rmax} * {m} = {ans} dollars."
+    ],
+    "answer_expr": "ans",
+    "check": "r1 != r2",
+    "vars": {
+      "r1": [2, 3, 4, 5],
+      "r2": [3, 4, 5, 7],
+      "m": {"min": 2, "max": 40},
+      "parts": {"derive": "r1 + r2"},
+      "rmax": {"derive": "max(r1, r2)"},
+      "T": {"derive": "(r1 + r2) * m"},
+      "ans": {"derive": "rmax * m"}
+    }
+  },
+  {
+    "family": "compare_two_team_totals",
+    "category": "compare_arithmetic",
+    "description": "Two three-round totals; report the winning margin.",
+    "answer_method": "Sums of three scores each, margin = abs(sumA - sumB), exact.",
+    "template": "In a quiz bowl, team A scored {a1}, {a2} and {a3} points in the three rounds. Team B scored {b1}, {b2} and {b3} points. By how many points did the higher-scoring team win?",
+    "steps": [
+      "Team A total: {a1} + {a2} + {a3} = {sa} points.",
+      "Team B total: {b1} + {b2} + {b3} = {sb} points.",
+      "The higher total is {hi} and the lower is {lo}.",
+      "The winning margin is {hi} - {lo} = {ans} points."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "a1": {"min": 10, "max": 40},
+      "a2": {"min": 10, "max": 40},
+      "a3": {"min": 10, "max": 40},
+      "b1": {"min": 10, "max": 40},
+      "b2": {"min": 10, "max": 40},
+      "b3": {"min": 10, "max": 40},
+      "sa": {"derive": "a1 + a2 + a3"},
+      "sb": {"derive": "b1 + b2 + b3"},
+      "hi": {"derive": "max(sa, sb)"},
+      "lo": {"derive": "min(sa, sb)"},
+      "ans": {"derive": "hi - lo"}
+    }
+  },
+  {
+    "family": "percent_discount_price",
+    "category": "percent_ratio",
+    "description": "Percent-off sale price from a marked price.",
+    "answer_method": "discount = p*d/100 and price = p-discount, both exact because p is a multiple of 20.",
+    "template": "A {item} has a marked price of {p} dollars. For the {event} sale the shop takes {d} percent off the marked price. What is the sale price in dollars?",
+    "steps": [
+      "The discount is {d} percent of {p}: {p} * {d} / 100 = {disc} dollars.",
+      "The sale price is the marked price minus the discount: {p} - {disc} = {ans} dollars."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "item": ["bicycle helmet", "desk lamp", "coffee grinder", "winter jacket", "backpack", "blender"],
+      "event": ["weekend clearance", "back-to-school", "holiday", "end-of-season"],
+      "p": {"min": 40, "max": 240, "step": 20},
+      "d": [10, 15, 20, 25, 30, 40, 50],
+      "disc": {"derive": "p * d // 100"},
+      "ans": {"derive": "p - disc"}
+    }
+  },
+  {
+    "family": "percent_tax_total",
+    "category": "percent_ratio",
+    "description": "Sales tax added to a pre-tax price.",
+    "answer_method": "tax = p*t/100, total = p+tax, exact because p is a multiple of 20.",
+    "template": "A {item} is priced at {p} dollars before tax. The sales tax rate in the city is {t} percent. What is the total price in dollars after tax is added?",
+    "steps": [
+      "The tax is {t} percent of {p}: {p} * {t} / 100 = {tax} dollars.",
+      "The total is the price plus the tax: {p} + {tax} = {ans} dollars."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > p",
+    "vars": {
+      "item": ["printer", "toaster", "standing lamp", "monitor", "bookshelf", "router"],
+      "p": {"min": 60, "max": 300, "step": 20},
+      "t": [5, 10, 15, 20, 25],
+      "tax": {"derive": "p * t // 100"},
+      "ans": {"derive": "p + tax"}
+    }
+  },
+  {
+    "family": "percent_growth_new_value",
+    "category": "percent_ratio",
+    "description": "Percent growth applied to a base count.",
+    "answer_method": "increase = p*g/100, new value = p+increase, exact.",
+    "template": "A library had {p} members last year. This year the number of members grew by {g} percent. How many members does the library have this year?",
+    "steps": [
+      "The increase is {g} percent of {p}: {p} * {g} / 100 = {inc} members.",
+      "The new total is last year's count plus the increase: {p} + {inc} = {ans} members."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > p",
+    "vars": {
+      "p": {"min": 100, "max": 800, "step": 20},
+      "g": [5, 10, 15, 20, 25, 50],
+      "inc": {"derive": "p * g // 100"},
+      "ans": {"derive": "p + inc"}
+    }
+  },
+  {
+    "family": "fraction_sold_remaining",
+    "category": "percent_ratio",
+    "description": "A fraction of a harvest is sold; ask how many remain.",
+    "answer_method": "N = b*k, sold = N*a/b = a*k, left = N-sold, exactly divisible.",
+    "template": "A farmer harvests {N} {fruit}. She sells {a}/{b} of them at the market and keeps the rest. How many {fruit} does she keep?",
+    "steps": [
+      "The fraction sold is {a}/{b} of {N}.",
+      "Divide {N} into {b} equal groups: {N} / {b} = {k} {fruit} per group.",
+      "The sold amount is {a} of those groups: {a} * {k} = {sold} {fruit}.",
+      "The kept amount is the rest: {N} - {sold} = {ans} {fruit}."
+    ],
+    "answer_expr": "ans",
+    "check": "a < b and ans > 0",
+    "vars": {
+      "fruit": ["oranges", "apples", "pears", "mangoes", "lemons", "peaches"],
+      "a": {"min": 1, "max": 5},
+      "b": {"min": 6, "max": 9},
+      "k": {"min": 4, "max": 20},
+      "N": {"derive": "b * k"},
+      "sold": {"derive": "N * a // b"},
+      "ans": {"derive": "N - sold"}
+    }
+  },
+  {
+    "family": "percent_discount_then_tax",
+    "category": "percent_ratio",
+    "description": "Coupon discount followed by sales tax on the reduced price.",
+    "answer_method": "p=100k; reduced = p*(100-d)/100; tax = reduced*t/100; final = reduced+tax; all exact.",
+    "template": "A {item} is marked at {p} dollars. A holiday coupon takes {d} percent off the marked price, and then {t} percent sales tax is charged on the reduced price. What is the final amount paid in dollars?",
+    "steps": [
+      "The coupon saving is {d} percent of {p}: {p} * {d} / 100 = {save} dollars.",
+      "The reduced price is {p} - {save} = {after} dollars.",
+      "The tax is {t} percent of the reduced price: {after} * {t} / 100 = {tax} dollars.",
+      "The final amount is {after} + {tax} = {ans} dollars."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0 and (after * t) % 100 == 0",
+    "vars": {
+      "item": ["tent", "camera", "scooter", "dining table", "guitar", "projector"],
+      "k": {"min": 1, "max": 9},
+      "d": [10, 20, 25],
+      "t": [10, 20],
+      "p": {"derive": "100 * k"},
+      "save": {"derive": "p * d // 100"},
+      "after": {"derive": "p - save"},
+      "tax": {"derive": "after * t // 100"},
+      "ans": {"derive": "after + tax"}
+    }
+  },
+  {
+    "family": "unit_length_ribbon_pieces",
+    "category": "unit_conversion",
+    "description": "Convert meters plus centimeters to centimeters, then count whole pieces.",
+    "answer_method": "total = m*100+cm; pieces = total//L (floor with remainder), exact.",
+    "template": "A ribbon is {m} meters and {cm} centimeters long. It is cut into pieces that are each {L} centimeters long. How many whole pieces can be cut from the ribbon?",
+    "steps": [
+      "Convert the meters: {m} meters is {m} * 100 = {mm} centimeters.",
+      "Add the extra centimeters: {mm} + {cm} = {total} centimeters.",
+      "Divide by the piece length: {total} / {L} = {q} with a remainder of {rem} centimeters.",
+      "Only whole pieces count, so the number of pieces is {ans}."
+    ],
+    "answer_expr": "ans",
+    "check": "total >= L",
+    "vars": {
+      "m": {"min": 1, "max": 6},
+      "cm": {"min": 0, "max": 95, "step": 5},
+      "L": {"min": 15, "max": 40},
+      "mm": {"derive": "m * 100"},
+      "total": {"derive": "mm + cm"},
+      "q": {"derive": "total // L"},
+      "rem": {"derive": "total % L"},
+      "ans": {"derive": "total // L"}
+    }
+  },
+  {
+    "family": "unit_weight_bags",
+    "category": "unit_conversion",
+    "description": "Convert kilograms plus grams to grams, then count full bags.",
+    "answer_method": "total = kg*1000+g; bags = total//B, exact floor division.",
+    "template": "A shop receives {kg} kilograms and {g} grams of {item}. The {item} is packed into bags that each hold {B} grams. How many full bags can be filled?",
+    "steps": [
+      "Convert the kilograms: {kg} kilograms is {kg} * 1000 = {kk} grams.",
+      "Add the extra grams: {kk} + {g} = {total} grams.",
+      "Divide by the bag size: {total} / {B} = {q} with a remainder of {rem} grams.",
+      "Only full bags count, so the number of full bags is {ans}."
+    ],
+    "answer_expr": "ans",
+    "check": "total >= B",
+    "vars": {
+      "item": ["flour", "rice", "sugar", "coffee beans", "lentils", "oats"],
+      "kg": {"min": 1, "max": 9},
+      "g": {"min": 0, "max": 950, "step": 50},
+      "B": [100, 200, 250, 500],
+      "kk": {"derive": "kg * 1000"},
+      "total": {"derive": "kk + g"},
+      "q": {"derive": "total // B"},
+      "rem": {"derive": "total % B"},
+      "ans": {"derive": "total // B"}
+    }
+  },
+  {
+    "family": "unit_time_output",
+    "category": "unit_conversion",
+    "description": "Convert hours plus minutes to minutes, then multiply by a per-minute rate.",
+    "answer_method": "minutes = 60h+m; output = r*minutes, exact.",
+    "template": "A machine prints {r} {item} every minute. It runs for {h} hours and {m} minutes without stopping. How many {item} does it print?",
+    "steps": [
+      "Convert the hours: {h} hours is {h} * 60 = {hm} minutes.",
+      "Add the extra minutes: {hm} + {m} = {mins} minutes.",
+      "Multiply by the rate: {r} {item} per minute * {mins} minutes = {ans} {item}."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "item": ["labels", "bottle caps", "screws", "tiles", "envelopes"],
+      "r": {"min": 5, "max": 40},
+      "h": {"min": 1, "max": 5},
+      "m": {"min": 0, "max": 55, "step": 5},
+      "hm": {"derive": "h * 60"},
+      "mins": {"derive": "hm + m"},
+      "ans": {"derive": "r * mins"}
+    }
+  },
+  {
+    "family": "unit_money_change_cents",
+    "category": "unit_conversion",
+    "description": "Dollars-and-cents price, bill in dollars, change reported in cents.",
+    "answer_method": "price = D*100+C; billc = bill*100; change = billc-price, exact.",
+    "template": "A customer buys a {item} for {D} dollars and {C} cents and pays with a {bill}-dollar bill. How much change does the customer get back, in cents?",
+    "steps": [
+      "Write the price in cents: {D} * 100 + {C} = {price} cents.",
+      "Write the bill in cents: {bill} * 100 = {billc} cents.",
+      "Subtract the price from the bill: {billc} - {price} = {ans} cents."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "item": ["puzzle", "scarf", "mug", "notebook set", "toy robot", "plant pot"],
+      "D": {"min": 1, "max": 19},
+      "C": {"min": 0, "max": 95, "step": 5},
+      "bill": [5, 10, 20],
+      "price": {"derive": "D * 100 + C"},
+      "billc": {"derive": "bill * 100"},
+      "ans": {"derive": "billc - price"}
+    }
+  },
+  {
+    "family": "speed_two_legs_total",
+    "category": "speed_work",
+    "description": "Two travel legs at different speeds with an irrelevant rest stop; total distance.",
+    "answer_method": "d = v1*t1 + v2*t2; the rest time contributes no distance, exact.",
+    "template": "A bus travels at {v1} kilometers per hour for {t1} hours, stops for {w} minutes to let passengers off, and then travels at {v2} kilometers per hour for {t2} hours. How many kilometers does the bus cover in total?",
+    "steps": [
+      "First leg: {v1} * {t1} = {d1} kilometers.",
+      "Second leg: {v2} * {t2} = {d2} kilometers.",
+      "The stop adds no distance.",
+      "Total distance: {d1} + {d2} = {ans} kilometers."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "v1": {"min": 20, "max": 70},
+      "t1": {"min": 1, "max": 4},
+      "v2": {"min": 15, "max": 60},
+      "t2": {"min": 1, "max": 4},
+      "w": {"min": 5, "max": 40},
+      "d1": {"derive": "v1 * t1"},
+      "d2": {"derive": "v2 * t2"},
+      "ans": {"derive": "d1 + d2"}
+    }
+  },
+  {
+    "family": "speed_remaining_hours",
+    "category": "speed_work",
+    "description": "Total trip distance known; after one leg, find the hours needed for the rest at a new speed.",
+    "answer_method": "D = v1*t1 + v2*t2 by construction; answer t2 after exact division.",
+    "template": "A driver plans a trip of {D} kilometers. In the morning the driver covers {v1} kilometers per hour for {t1} hours and then stops for lunch. To finish the trip, the driver plans to keep a steady speed of {v2} kilometers per hour. How many hours will the second part of the trip take?",
+    "steps": [
+      "Morning distance: {v1} * {t1} = {d1} kilometers.",
+      "Remaining distance: {D} - {d1} = {rem} kilometers.",
+      "Time at {v2} kilometers per hour: {rem} / {v2} = {ans} hours."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "v1": {"min": 30, "max": 70},
+      "t1": {"min": 1, "max": 4},
+      "v2": {"min": 20, "max": 60},
+      "t2": {"min": 1, "max": 5},
+      "d1": {"derive": "v1 * t1"},
+      "D": {"derive": "d1 + v2 * t2"},
+      "rem": {"derive": "D - d1"},
+      "ans": {"derive": "rem // v2"}
+    }
+  },
+  {
+    "family": "work_combined_rate",
+    "category": "speed_work",
+    "description": "Two workers with per-hour rates combine for a number of hours.",
+    "answer_method": "output = (r1+r2)*t, exact.",
+    "template": "Worker A assembles {r1} {item} per hour, and worker B assembles {r2} {item} per hour. They work together on the same job for {t} hours. How many {item} do they assemble in that time?",
+    "steps": [
+      "Their combined rate is {r1} + {r2} = {rate} {item} per hour.",
+      "Over {t} hours they assemble {rate} * {t} = {ans} {item}."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "item": ["units", "gears", "bottles", "frames", "panels"],
+      "r1": {"min": 4, "max": 15},
+      "r2": {"min": 3, "max": 12},
+      "t": {"min": 2, "max": 8},
+      "rate": {"derive": "r1 + r2"},
+      "ans": {"derive": "rate * t"}
+    }
+  },
+  {
+    "family": "work_remaining_hours",
+    "category": "speed_work",
+    "description": "An order partly completed by one machine; find hours for a second machine at a new rate.",
+    "answer_method": "J = r1*h + r2*t2 by construction; remaining/r2 = t2 exactly.",
+    "template": "An order is for {J} {item}. The first machine produces {r1} {item} per hour and has already run for {h} hours. The rest of the order will be made by a second machine that produces {r2} {item} per hour. How many hours will the second machine need?",
+    "steps": [
+      "Output so far: {r1} * {h} = {done} {item}.",
+      "Remaining to make: {J} - {done} = {rem} {item}.",
+      "Time for the second machine: {rem} / {r2} = {ans} hours."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "item": ["units", "gears", "bottles", "frames", "panels"],
+      "r1": {"min": 5, "max": 20},
+      "h": {"min": 2, "max": 8},
+      "r2": {"min": 3, "max": 15},
+      "t2": {"min": 1, "max": 8},
+      "done": {"derive": "r1 * h"},
+      "J": {"derive": "done + r2 * t2"},
+      "rem": {"derive": "J - done"},
+      "ans": {"derive": "rem // r2"}
+    }
+  },
+  {
+    "family": "multi_item_total_change",
+    "category": "price_average",
+    "description": "Two item types at unit prices, paid with a bill; find change.",
+    "answer_method": "cost = n1*p1 + n2*p2; change = bill-cost, exact.",
+    "template": "At a bakery, {n1} muffins cost {p1} dollars each and {n2} cookies cost {p2} dollars each. A customer buys exactly that many muffins and cookies and pays with a {bill}-dollar bill. How many dollars in change does the customer receive?",
+    "steps": [
+      "Muffins cost {n1} * {p1} = {c1} dollars.",
+      "Cookies cost {n2} * {p2} = {c2} dollars.",
+      "The total cost is {c1} + {c2} = {cost} dollars.",
+      "The change is {bill} - {cost} = {ans} dollars."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "n1": {"min": 2, "max": 6},
+      "p1": {"min": 3, "max": 9},
+      "n2": {"min": 3, "max": 8},
+      "p2": {"min": 2, "max": 7},
+      "bill": [20, 30, 50],
+      "c1": {"derive": "n1 * p1"},
+      "c2": {"derive": "n2 * p2"},
+      "cost": {"derive": "c1 + c2"},
+      "ans": {"derive": "bill - cost"}
+    }
+  },
+  {
+    "family": "budget_leftover_afford",
+    "category": "price_average",
+    "description": "Budget, a purchase, then how many more of the same item the remainder buys.",
+    "answer_method": "left = B-n*p; extra = left//p with remainder, exact floor division.",
+    "template": "A club has {B} dollars to spend. It buys {n} {item} at {p} dollars each. How many more {item} at the same price can the club buy with the money that is left?",
+    "steps": [
+      "The purchase costs {n} * {p} = {spent} dollars.",
+      "Money left: {B} - {spent} = {left} dollars.",
+      "Divide the remainder by the price: {left} / {p} = {q} with a remainder of {rem} dollars.",
+      "Only whole items can be bought, so the club can buy {ans} more {item}."
+    ],
+    "answer_expr": "ans",
+    "check": "left >= 0",
+    "vars": {
+      "item": ["tables", "chairs", "lanterns", "banners", "planters"],
+      "B": {"min": 100, "max": 400, "step": 10},
+      "n": {"min": 2, "max": 10},
+      "p": {"min": 8, "max": 35},
+      "spent": {"derive": "n * p"},
+      "left": {"derive": "B - spent"},
+      "q": {"derive": "left // p"},
+      "rem": {"derive": "left % p"},
+      "ans": {"derive": "left // p"}
+    }
+  },
+  {
+    "family": "average_three_quiz_scores",
+    "category": "price_average",
+    "description": "Average of three scores, constructed so the average is a whole number.",
+    "answer_method": "s3 = 3*m-s1-s2 with 0<=s3<=100; average = (s1+s2+s3)/3 = m exactly.",
+    "template": "{name} scored {s1}, {s2} and {s3} points on three quizzes. What is the average score for the three quizzes?",
+    "steps": [
+      "Add the three scores: {s1} + {s2} + {s3} = {tot} points.",
+      "Divide by 3: {tot} / 3 = {ans} points."
+    ],
+    "answer_expr": "ans",
+    "check": "0 <= s3 <= 100",
+    "vars": {
+      "name": ["Maya", "Leo", "Ivy", "Sam", "Nora", "Eli", "Rosa", "Dean", "Tara", "Owen", "Lena", "Milo", "Ada", "Nate", "Zoe", "Hugo"],
+      "m": {"min": 60, "max": 95},
+      "s1": {"min": 50, "max": 95},
+      "s2": {"min": 50, "max": 95},
+      "s3": {"derive": "3 * m - s1 - s2"},
+      "tot": {"derive": "s1 + s2 + s3"},
+      "ans": {"derive": "tot // 3"}
+    }
+  },
+  {
+    "family": "seq_arithmetic_sum",
+    "category": "sequence_pattern",
+    "description": "Sum of the first n terms of an arithmetic sequence.",
+    "answer_method": "last = a+(n-1)d; sum = n*(a+last)/2, always an integer for this construction.",
+    "template": "A sequence starts with {a} and each term is {d} larger than the term before it. What is the sum of the first {n} terms?",
+    "steps": [
+      "The last of the {n} terms is {a} + ({n} - 1) * {d} = {last}.",
+      "For an arithmetic sequence the sum is the number of terms times the average of the first and last terms: {n} * ({a} + {last}) / 2.",
+      "Compute: {n} * {pair} / 2 = {ans}."
+    ],
+    "answer_expr": "ans",
+    "check": "ans <= 100000",
+    "vars": {
+      "a": {"min": 1, "max": 20},
+      "d": {"min": 2, "max": 9},
+      "n": {"min": 4, "max": 12},
+      "last": {"derive": "a + (n - 1) * d"},
+      "pair": {"derive": "a + last"},
+      "ans": {"derive": "n * pair // 2"}
+    }
+  },
+  {
+    "family": "seq_geometric_sum",
+    "category": "sequence_pattern",
+    "description": "Sum of the first n terms of a geometric pattern with integer ratio.",
+    "answer_method": "sum = a*(r^n-1)/(r-1), exact integer.",
+    "template": "A pattern begins with {a} dots. Each new figure has {r} times as many dots as the figure before it. How many dots are in the first {n} figures altogether?",
+    "steps": [
+      "The first figure has {a} dots, and each later figure multiplies the count by {r}.",
+      "For {n} figures the total is {a} * ({r}^{n} - 1) / ({r} - 1).",
+      "Here {r}^{n} = {rn}, so the total is {a} * ({rn} - 1) / {den} = {ans} dots."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "a": {"min": 1, "max": 6},
+      "r": [2, 3],
+      "n": {"min": 3, "max": 5},
+      "rn": {"derive": "r ** n"},
+      "den": {"derive": "r - 1"},
+      "ans": {"derive": "a * (rn - 1) // den"}
+    }
+  },
+  {
+    "family": "seq_repeat_pattern_count",
+    "category": "sequence_pattern",
+    "description": "Count a chosen tile in the first N positions of a repeating four-tile border.",
+    "answer_method": "q,rem = divmod(N,4); blue count = q + (1 if rem>=2 else 0), exact.",
+    "template": "A border is made from tiles that repeat the four-tile pattern red, blue, green, yellow, over and over. How many blue tiles appear in the first {N} tiles?",
+    "steps": [
+      "Each block of four tiles contains exactly one blue tile, in the second position.",
+      "Divide the first {N} tiles into blocks: {N} / 4 = {q} full blocks with a remainder of {rem} tiles.",
+      "The {q} full blocks contain {q} blue tiles.",
+      "The leftover {rem} tiles begin with red; blue appears there only if the remainder reaches 2, which gives {extra} extra blue tile(s).",
+      "Total blue tiles: {q} + {extra} = {ans}."
+    ],
+    "answer_expr": "ans",
+    "check": "N >= 20",
+    "vars": {
+      "N": {"min": 20, "max": 300},
+      "q": {"derive": "N // 4"},
+      "rem": {"derive": "N % 4"},
+      "extra": {"derive": "1 if rem >= 2 else 0"},
+      "ans": {"derive": "q + extra"}
+    }
+  },
+  {
+    "family": "mixed_paren_boxes_minus_staff",
+    "category": "mixed_parentheses",
+    "description": "(a+b)*c-d: pencils per box times boxes, minus staff pencils.",
+    "answer_method": "per = a+b; total = per*c; answer = total-d, exact.",
+    "template": "A school orders {c} boxes of pencils. Every box holds {a} red pencils and {b} blue pencils. The office keeps {d} pencils for the staff. How many pencils go to the classrooms?",
+    "steps": [
+      "Pencils in one box: {a} + {b} = {per}.",
+      "Pencils in {c} boxes: {per} * {c} = {tot}.",
+      "Subtract the staff pencils: {tot} - {d} = {ans}."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "a": {"min": 3, "max": 12},
+      "b": {"min": 3, "max": 12},
+      "c": {"min": 4, "max": 15},
+      "d": {"min": 10, "max": 60},
+      "per": {"derive": "a + b"},
+      "tot": {"derive": "per * c"},
+      "ans": {"derive": "tot - d"}
+    }
+  },
+  {
+    "family": "mixed_paren_shared_fund",
+    "category": "mixed_parentheses",
+    "description": "(a+b)/c+e: two fundraising totals split equally, then a donor adds to each share.",
+    "answer_method": "total=a+b; share=total//c (a and b multiples of 60, c in 3..6); answer share+e.",
+    "template": "A class raised {a} dollars at a bake sale and {b} dollars at a car wash. The total was split equally among {c} school projects, and then a donor added {e} dollars to each project. How much money did each project receive, in dollars?",
+    "steps": [
+      "Total raised: {a} + {b} = {total} dollars.",
+      "Split equally: {total} / {c} = {share} dollars per project.",
+      "Add the donor gift: {share} + {e} = {ans} dollars per project."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "a": {"min": 60, "max": 300, "step": 60},
+      "b": {"min": 60, "max": 240, "step": 60},
+      "c": [3, 4, 5, 6],
+      "e": {"min": 3, "max": 15},
+      "total": {"derive": "a + b"},
+      "share": {"derive": "total // c"},
+      "ans": {"derive": "share + e"}
+    }
+  },
+  {
+    "family": "mixed_paren_trays_snacks",
+    "category": "mixed_parentheses",
+    "description": "a*(b+c)+d*e: trays of sandwiches and wraps plus snack boxes.",
+    "answer_method": "per=b+c; trays=a*per; snacks=d*e; answer=trays+snacks, exact.",
+    "template": "A caterer packs {a} lunch trays. Each tray holds {b} sandwiches and {c} wraps. The caterer also packs {d} snack boxes with {e} snacks in each box. How many food items does the caterer pack in total?",
+    "steps": [
+      "Items in one tray: {b} + {c} = {per}.",
+      "Items in all trays: {a} * {per} = {trays}.",
+      "Items in the snack boxes: {d} * {e} = {snacks}.",
+      "Total food items: {trays} + {snacks} = {ans}."
+    ],
+    "answer_expr": "ans",
+    "check": "ans > 0",
+    "vars": {
+      "a": {"min": 2, "max": 8},
+      "b": {"min": 3, "max": 9},
+      "c": {"min": 2, "max": 7},
+      "d": {"min": 2, "max": 6},
+      "e": {"min": 3, "max": 10},
+      "per": {"derive": "b + c"},
+      "trays": {"derive": "a * per"},
+      "snacks": {"derive": "d * e"},
+      "ans": {"derive": "trays + snacks"}
+    }
+  }
+]

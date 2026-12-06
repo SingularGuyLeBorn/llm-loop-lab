@@ -1,0 +1,526 @@
+[
+ {
+  "family": "sys2_sum_diff",
+  "kind": "math",
+  "category": "algebra",
+  "skill": "system of two linear equations from sum and difference",
+  "description": "Recover the larger of two numbers from their sum and their gap.",
+  "template": "Two whole numbers add up to {S}. One of them is {D} greater than the other. What is the larger number?",
+  "steps": [
+   "The larger number equals the smaller number plus {D}.",
+   "So twice the smaller number is the sum minus the gap: {S} - {D} = {twice_small}.",
+   "Half of that gives the smaller number: {twice_small} / 2 = {x}.",
+   "Adding the gap gives the larger number: {x} + {D} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "sys2_ticket_revenue",
+  "kind": "math",
+  "category": "algebra",
+  "skill": "two-by-two linear system from count and revenue",
+  "description": "Adult and child ticket counts from ticket total and money total.",
+  "template": "A museum charges {pa} dollars for an adult ticket and {pc} dollars for a child ticket. On Saturday the museum sold {N} tickets and collected {R} dollars. How many adult tickets were sold?",
+  "steps": [
+   "If every one of the {N} tickets had been a child ticket, the museum would have collected {N} * {pc} = {base} dollars.",
+   "The real total is larger by {R} - {base} = {extra} dollars.",
+   "Replacing a child ticket with an adult ticket adds {pa} - {pc} = {diff} dollars.",
+   "So the number of adult tickets is {extra} / {diff} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "quad_factor_integer_roots",
+  "kind": "math",
+  "category": "algebra",
+  "skill": "quadratic equation with integer roots",
+  "description": "Factor a monic quadratic with two positive integer roots and report their gap.",
+  "template": "The equation x^2 - {s}x + {c} = 0 has two different positive integer roots. What is the positive difference between those roots?",
+  "steps": [
+   "We need two positive integers with sum {s} and product {c}.",
+   "The pair {p} and {q} fits: {p} + {q} = {s} and {p} * {q} = {c}.",
+   "Factoring gives (x - {p})(x - {q}) = 0, so the roots are {p} and {q}.",
+   "Their positive difference is {q} - {p} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "quad_vertex_max_height",
+  "kind": "math",
+  "category": "algebra",
+  "skill": "vertex of a downward parabola",
+  "description": "Maximum height of a projectile modelled by a concave quadratic.",
+  "template": "The height in metres of a model rocket t seconds after launch is h(t) = -{a}t^2 + {b}t + {c}. What is the greatest height the rocket reaches?",
+  "steps": [
+   "A downward parabola -at^2+bt+c peaks at t = b/(2a) = {b} / {two_a} = {t0}.",
+   "Compute {a} * {t0} = {at}, then {at} * {t0} = {at2}.",
+   "Also {b} * {t0} = {bt}.",
+   "Now {bt} - {at2} = {d1}, and {d1} + {c} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "inequality_compound_count",
+  "kind": "math",
+  "category": "algebra",
+  "skill": "compound linear inequality and integer counting",
+  "description": "Count integers in an interval defined by a two-sided linear inequality.",
+  "template": "How many integers x satisfy the inequality {L} < {m}x + {k} <= {U}?",
+  "steps": [
+   "Subtract {k} from both sides: {L} - {k} = {mlo} and {U} - {k} = {mhi}.",
+   "So the inequality becomes {mlo} < {m}x <= {mhi}.",
+   "Divide by {m}: {mlo} / {m} = {lo} and {mhi} / {m} = {hi}.",
+   "Thus {lo} < x <= {hi}; the integers {lo1} through {hi} number {hi} - {lo} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "abs_equation_solutions",
+  "kind": "math",
+  "category": "algebra",
+  "skill": "absolute value equation",
+  "description": "Solve a scaled absolute value equation and add its two solutions.",
+  "template": "{a}|x - {h}| = {b}. What is the sum of all real solutions for x?",
+  "steps": [
+   "Divide both sides by {a}: {b} / {a} = {d}.",
+   "So |x - {h}| = {d}, meaning x - {h} = {d} or x - {h} = -{d}.",
+   "First case: x = {h} + {d} = {s1}.",
+   "Second case: x = {h} - {d} = {s2}.",
+   "The sum is {s1} + {s2} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "log_exp_simplify",
+  "kind": "math",
+  "category": "algebra",
+  "skill": "exponent and logarithm simplification",
+  "description": "Collapse a quotient or product of base-b powers written with log exponents.",
+  "template": "{lead} Compute {b} raised to the power log base {b} of {M}, {opword} {b} raised to the power log base {b} of {N}.",
+  "leads": [
+   "Simplify the following expression.",
+   "Evaluate the expression.",
+   "A worksheet asks for the exact value of the expression below.",
+   "Compute the value of this expression.",
+   "Find the exact value of the expression."
+  ],
+  "steps": [
+   "Since {b}^{p} = {M}, the first exponent log base {b} of {M} equals {p}.",
+   "Since {b}^{q} = {N}, the second exponent log base {b} of {N} equals {q}.",
+   "The expression is therefore {b}^{p} {opsym} {b}^{q} = {b}^{pq}.",
+   "Evaluate with the given values: {M} {opsym} {N} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "piecewise_compose",
+  "kind": "math",
+  "category": "algebra",
+  "skill": "piecewise function composition",
+  "description": "Evaluate a two-branch piecewise function twice in a row.",
+  "template": "A function is defined by f(x) = x + {a} when x < {t}, and f(x) = {b}x when x >= {t}. What is the value of f(f({k}))?",
+  "steps": [
+   "Because {k} < {t}, use the first rule: f({k}) = {k} + {a} = {v}.",
+   "Now {v} >= {t}, so use the second rule: f({v}) = {b} * {v} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "seq_insert_arith_means",
+  "kind": "math",
+  "category": "sequence",
+  "skill": "arithmetic sequence common difference",
+  "description": "Insert several arithmetic means and find the spacing.",
+  "template": "{k} arithmetic means are placed between {A} and {B} so that the {kt} numbers form an arithmetic sequence. What is the common difference?",
+  "steps": [
+   "There are {kt} terms, hence {k1} equal gaps between {A} and {B}.",
+   "The total change is {B} - {A} = {diff}.",
+   "Each gap is {diff} / {k1} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "seq_sum_first_n_odds",
+  "kind": "math",
+  "category": "sequence",
+  "skill": "sum of the first n odd numbers",
+  "description": "Sum of an initial run of consecutive odd numbers via the square identity.",
+  "template": "{lead} A display uses the first {n} odd numbers, starting 1, 3, 5, and continuing. What is the sum of these {n} numbers?",
+  "leads": [
+   "Tiles are laid in expanding L-shaped rings.",
+   "A number wall is built from odd-numbered bricks.",
+   "A classroom pattern uses consecutive odd blocks.",
+   "An art panel grows through a sequence of odd strips.",
+   "A puzzle asks about a run of consecutive odd values.",
+   "A staircase is numbered with consecutive odd labels.",
+   "A bead pattern follows the odd numbers.",
+   "A worksheet lists consecutive odd numbers."
+  ],
+  "steps": [
+   "Twice {n} is {n} * 2 = {n2}, so the last odd number is {n2} - 1 = {last}.",
+   "A known identity says the first {n} odd numbers add up to {n} squared.",
+   "Therefore {n} * {n} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "comb_committee_mixed",
+  "kind": "math",
+  "category": "counting",
+  "skill": "combinations with a mixed group constraint",
+  "description": "Choose two girls and one boy for a three-person committee.",
+  "template": "A committee of 3 is chosen from a group of {g} girls and {b} boys. Exactly 2 of the 3 members must be girls. In how many ways can the committee be formed?",
+  "steps": [
+   "Choose 2 girls from {g}: {g} * {g1} = {gp}, then {gp} / 2 = {cg}.",
+   "Choose 1 boy from {b}: there are {b} choices.",
+   "Multiply the independent choices: {cg} * {b} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "perm_office_slate",
+  "kind": "math",
+  "category": "counting",
+  "skill": "permutations with distinct roles",
+  "description": "Assign three distinct roles from a pool without replacement.",
+  "template": "{lead} A club has {n} members. Three different members will be chosen as {r1}, {r2}, and {r3}. In how many ordered ways can the three roles be filled?",
+  "leads": [
+   "A student council election is being organised.",
+   "A relay team is being assembled.",
+   "A ceremony needs three speakers.",
+   "A startup is assigning its first officers.",
+   "A photography club is planning a portrait line-up.",
+   "A tournament is awarding three different titles."
+  ],
+  "steps": [
+   "Pick the {r1} first: {n} choices.",
+   "Then the {r2}: {n} - 1 = {n1} choices.",
+   "Then the {r3}: {n1} - 1 = {n2} choices.",
+   "Multiply: {n} * {n1} = {p1}, then {p1} * {n2} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "prob_exact_successes",
+  "kind": "math",
+  "category": "probability",
+  "skill": "classical probability with equally likely binary outcomes",
+  "description": "Probability of exactly k successes in n fair binary trials, written as a decimal.",
+  "template": "{lead} What is the probability that exactly {k} of the {n} trials succeed? Write the probability as a decimal.",
+  "leads": [
+   "Each of {n} fair coins is tossed once, and heads counts as a success.",
+   "Each of {n} true-or-false questions is answered at random, and a correct answer counts as a success.",
+   "Each of {n} switches is set on or off independently with equal chance, and on counts as a success.",
+   "Each of {n} signals is sent as a zero or a one with equal chance, and a one counts as a success.",
+   "Each of {n} babies is equally likely to be a boy or a girl, and a boy counts as a success.",
+   "Each of {n} free throws is made with probability one half, and a made shot counts as a success.",
+   "Each of {n} two-option questions is guessed, and the right option counts as a success.",
+   "Each of {n} fair coins is flipped, and tails counts as a success."
+  ],
+  "steps": [
+   "Exactly {k} successes can occur in {comb} of the outcome strings.",
+   "All {total} outcome strings are equally likely.",
+   "So the probability is {comb} / {total} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "expect_uniform_payout",
+  "kind": "math",
+  "category": "probability",
+  "skill": "expected value of a uniform discrete payout",
+  "description": "Expected money from a fair die or spinner paying a fixed amount per point.",
+  "template": "{lead} The payout is {m} dollars multiplied by the number showing. What is the expected payout in dollars?",
+  "leads": [
+   "A fair {n}-sided die is rolled once.",
+   "A fair spinner with {n} equal sectors numbered 1 to {n} is spun once.",
+   "A bag holds tiles numbered 1 to {n} and one tile is drawn at random.",
+   "A fair {n}-sided counter is tossed once."
+  ],
+  "steps": [
+   "The faces add up to {sum}: {n} * {n1} = {prod}, then {prod} / 2 = {sum}.",
+   "Dividing by {n} gives the average face: {sum} / {n} = {avg}.",
+   "Multiply by {m}: {avg} * {m} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "gcd_lcm_find_other",
+  "kind": "math",
+  "category": "number_theory",
+  "skill": "gcd and lcm product relation",
+  "description": "Recover the second number from gcd, lcm and the first number.",
+  "template": "Two positive integers a and b have greatest common divisor {g} and least common multiple {l}. If a = {a}, what is b?",
+  "steps": [
+   "For any pair of positive integers, gcd times lcm equals the product: {g} * {l} = {prod}.",
+   "So a * b = {prod}, which gives b = {prod} / {a} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "mod_linear_congruence",
+  "kind": "math",
+  "category": "number_theory",
+  "skill": "linear congruence modulo a prime",
+  "description": "Smallest positive solution of a x = b modulo a prime modulus.",
+  "template": "What is the smallest positive integer x for which {a}x is congruent to {b} modulo {m}?",
+  "steps": [
+   "The inverse of {a} modulo {m} is {inv}, because {a} * {inv} = {prod} and {prod} mod {m} = 1.",
+   "Multiply both sides by {inv}: x is congruent to {b} * {inv} = {bi} (mod {m}).",
+   "Reduce: {bi} mod {m} = {ans}, so the smallest positive x is {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "factorial_prime_exponent",
+  "kind": "math",
+  "category": "number_theory",
+  "skill": "prime exponent in a factorial",
+  "description": "Legendre-style count of how often a prime divides n!.",
+  "template": "In the prime factorization of {n}!, what is the exponent of {p}?",
+  "steps": [
+   "Write {n} = {p} * {q1} + {r1}: first {p} * {q1} = {prod1}, then {prod1} + {r1} = {n}.",
+   "Write {q1} = {p} * {q2} + {r2}: first {p} * {q2} = {prod2}, then {prod2} + {r2} = {q1}.",
+   "Write {q2} = {p} * {q3} + {r3}: first {p} * {q3} = {prod3}, then {prod3} + {r3} = {q2}.",
+   "Add the quotients: {q1} + {q2} = {part}, then {part} + {q3} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "divisor_count_factorized",
+  "kind": "math",
+  "category": "number_theory",
+  "skill": "divisor count from prime factorization",
+  "description": "Count positive divisors of a number given as a product of two prime powers.",
+  "template": "A positive integer has prime factorization {p}^{a} * {q}^{b}. How many positive divisors does it have?",
+  "steps": [
+   "For the prime {p} the exponent can be 0 through {a}, giving {a1} choices.",
+   "For the prime {q} the exponent can be 0 through {b}, giving {b1} choices.",
+   "Multiply the independent choices: {a1} * {b1} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "units_digit_power_cycle",
+  "kind": "math",
+  "category": "number_theory",
+  "skill": "units digit of a large power via cycles",
+  "description": "Last digit of b^n using the period-four cycle of final digits.",
+  "template": "What is the units digit of {b}^{n}?",
+  "steps": [
+   "The units digits of powers of {b} repeat every 4 steps: {c1}, {c2}, {c3}, {c4}.",
+   "Reduce the exponent: {n} mod 4 = {r}, so use cycle position {r_eff}.",
+   "The digit is the units digit of {b}^{r_eff} = {powval}, and {powval} mod 10 = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "geo_right_triangle_area",
+  "kind": "math",
+  "category": "geometry",
+  "skill": "area of a right triangle",
+  "description": "Area from the two perpendicular legs.",
+  "template": "A right triangle has legs of length {a} cm and {b} cm. What is its area in square centimetres?",
+  "steps": [
+   "{a} * {b} = {ab}.",
+   "{ab} / 2 = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "geo_circle_circumference",
+  "kind": "math",
+  "category": "geometry",
+  "skill": "circumference of a circle with 3.14",
+  "description": "Circumference of a circle using pi approximated by 3.14.",
+  "template": "A circular track has radius {r} {unit}. Using pi = 3.14, what is its circumference in {unit}?",
+  "steps": [
+   "{r} * 2 = {d}.",
+   "{d} * 3.14 = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "geo_rectangle_perimeter_ratio",
+  "kind": "math",
+  "category": "geometry",
+  "skill": "rectangle dimensions from perimeter and side ratio",
+  "description": "Area of a rectangle recovered from its perimeter and length-to-width ratio.",
+  "template": "A rectangle has perimeter {P} cm and its length to width ratio is {m} : {n}. What is its area in square centimetres?",
+  "steps": [
+   "Half the perimeter is {P} / 2 = {semi}.",
+   "The ratio has {m} + {n} = {parts} equal parts, so one part is {semi} / {parts} = {u}.",
+   "Length = {m} * {u} = {l}; width = {n} * {u} = {w}.",
+   "Area = {l} * {w} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "geo_pythagorean_hypotenuse",
+  "kind": "math",
+  "category": "geometry",
+  "skill": "Pythagorean theorem",
+  "description": "Hypotenuse from two legs that form a scaled integer triple.",
+  "template": "In a right triangle the two legs measure {a} cm and {b} cm. How long is the hypotenuse in centimetres?",
+  "steps": [
+   "{a} * {a} = {a2}; {b} * {b} = {b2}.",
+   "{a2} + {b2} = {c2}.",
+   "Since {c} * {c} = {c2}, the hypotenuse is {ans} cm."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "geo_similar_area_scale",
+  "kind": "math",
+  "category": "geometry",
+  "skill": "area scaling in similar figures",
+  "description": "Larger area of similar figures when side lengths scale by a whole factor.",
+  "template": "Two similar {shape} have corresponding sides in the ratio {m} : {n}. The smaller one has area {A} square units. What is the area of the larger one?",
+  "steps": [
+   "The side scale factor is {n} / {m} = {k}.",
+   "Areas scale by the square of that factor: {k} * {k} = {k2}.",
+   "{A} * {k2} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "geo_coordinate_distance",
+  "kind": "math",
+  "category": "geometry",
+  "skill": "distance between two coordinate points",
+  "description": "Distance between lattice points whose offsets form a Pythagorean triple.",
+  "template": "What is the distance between the points ({x1}, {y1}) and ({x2}, {y2}) in the coordinate plane?",
+  "steps": [
+   "Horizontal difference: {x2} - {x1} = {dx}.",
+   "Vertical difference: {y2} - {y1} = {dy}.",
+   "Squares: {dx} * {dx} = {dx2}; {dy} * {dy} = {dy2}.",
+   "Sum: {dx2} + {dy2} = {c2}; since {c} * {c} = {c2}, the distance is {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "rate_round_trip_average",
+  "kind": "math",
+  "category": "rates",
+  "skill": "average speed over equal distances",
+  "description": "Round-trip average speed with different speeds on each leg.",
+  "template": "A cyclist rides from town A to town B, a distance of {D} miles, at {v1} miles per hour, then returns along the same road at {v2} miles per hour. What is the average speed for the whole round trip in miles per hour?",
+  "steps": [
+   "Time out: {D} / {v1} = {t1}.",
+   "Time back: {D} / {v2} = {t2}.",
+   "Total time: {t1} + {t2} = {tt}.",
+   "Total distance: {D} * 2 = {D2}.",
+   "Average speed: {D2} / {tt} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "percent_compound_interest_2y",
+  "kind": "math",
+  "category": "percent",
+  "skill": "compound interest over two years",
+  "description": "Balance after two annual compounding periods.",
+  "template": "{P} dollars is deposited in an account that pays {r}% interest per year, compounded once a year. What is the balance after 2 years, in dollars?",
+  "steps": [
+   "The growth factor each year is 1 + {r}/100: first {r} / 100 = {rp}, then 1 + {rp} = {f}.",
+   "After one year: {P} * {f} = {v1}.",
+   "After two years: {v1} * {f} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "percent_reverse_discount",
+  "kind": "math",
+  "category": "percent",
+  "skill": "reverse percentage after a discount",
+  "description": "Original price recovered from a sale price and a discount rate.",
+  "template": "During a sale every item is marked down {d}%. A jacket now costs {p} dollars. What was its price before the sale, in dollars?",
+  "steps": [
+   "The sale price is {rem}% of the original price: {rem} / 100 = {frac}.",
+   "So original * {frac} = {p}.",
+   "Divide: {p} / {frac} = {ans}."
+  ],
+  "quota": 320
+ },
+ {
+  "family": "code_unique_in_order",
+  "kind": "code",
+  "category": "code",
+  "skill": "list deduplication preserving order",
+  "description": "Return a new list with each value kept once, in order of first appearance.",
+  "code": "def unique_in_order(values):\n    seen = set()\n    result = []\n    for item in values:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result",
+  "quota": 90
+ },
+ {
+  "family": "code_merge_intervals",
+  "kind": "code",
+  "category": "code",
+  "skill": "interval merging",
+  "description": "Merge all overlapping or touching closed intervals and return them sorted.",
+  "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    items = sorted([list(pair) for pair in intervals])\n    merged = [items[0][:]]\n    for start, end in items[1:]:\n        if start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged",
+  "quota": 90
+ },
+ {
+  "family": "code_count_case_digits",
+  "kind": "code",
+  "category": "code",
+  "skill": "string character counting",
+  "description": "Count uppercase letters, lowercase letters and digits in a string and return them as a triple.",
+  "code": "def count_case_digits(text):\n    upper = sum(1 for ch in text if ch.isupper())\n    lower = sum(1 for ch in text if ch.islower())\n    digits = sum(1 for ch in text if ch.isdigit())\n    return (upper, lower, digits)",
+  "quota": 90
+ },
+ {
+  "family": "code_group_by_parity",
+  "kind": "code",
+  "category": "code",
+  "skill": "grouping into a dictionary",
+  "description": "Split a list into even and odd values, keeping their original order, inside a dictionary with keys even and odd.",
+  "code": "def group_by_parity(numbers):\n    groups = {\"even\": [], \"odd\": []}\n    for value in numbers:\n        key = \"even\" if value % 2 == 0 else \"odd\"\n        groups[key].append(value)\n    return groups",
+  "quota": 90
+ },
+ {
+  "family": "code_sliding_window_max",
+  "kind": "code",
+  "category": "code",
+  "skill": "sliding window maximum",
+  "description": "Return the maximum of every contiguous window of length k.",
+  "code": "def window_maxima(values, k):\n    if k <= 0 or k > len(values):\n        return []\n    return [max(values[i:i + k]) for i in range(len(values) - k + 1)]",
+  "quota": 90
+ },
+ {
+  "family": "code_first_at_least",
+  "kind": "code",
+  "category": "code",
+  "skill": "binary search lower bound",
+  "description": "Binary search a sorted list for the first index whose value is at least the target, or the list length if none is.",
+  "code": "def first_at_least(values, target):\n    lo = 0\n    hi = len(values)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo",
+  "quota": 90
+ },
+ {
+  "family": "code_factorial_recursive",
+  "kind": "code",
+  "category": "code",
+  "skill": "simple recursion (factorial)",
+  "description": "Compute n factorial with a recursive function.",
+  "code": "def factorial_recursive(n):\n    if n <= 1:\n        return 1\n    return n * factorial_recursive(n - 1)",
+  "quota": 90
+ },
+ {
+  "family": "code_fib_recursive",
+  "kind": "code",
+  "category": "code",
+  "skill": "simple recursion (Fibonacci)",
+  "description": "Compute the n-th Fibonacci number with a recursive function, where fib(0) is 0 and fib(1) is 1.",
+  "code": "def fib_recursive(n):\n    if n < 2:\n        return n\n    return fib_recursive(n - 1) + fib_recursive(n - 2)",
+  "quota": 90
+ },
+ {
+  "family": "code_transpose_matrix",
+  "kind": "code",
+  "category": "code",
+  "skill": "matrix transpose",
+  "description": "Transpose a rectangular matrix given as a list of rows.",
+  "code": "def transpose_matrix(matrix):\n    if not matrix:\n        return []\n    return [list(row) for row in zip(*matrix)]",
+  "quota": 90
+ }
+]

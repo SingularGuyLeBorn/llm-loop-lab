@@ -1,0 +1,122 @@
+[
+  {
+    "family": "linear_add_sub",
+    "template": "Solve the equation: x + {a} = {b}",
+    "solution": "We want x alone on the left side. Subtract {a} from both sides: x = {b} - {a}. Therefore the answer is {expr}.",
+    "answer_expr": "b - a",
+    "vars": {"a": {"min": 1, "max": 40}, "b": {"min": 50, "max": 200}},
+    "steps": 2
+  },
+  {
+    "family": "linear_coefficient_product",
+    "template": "Solve the equation: {a}x + {b} = {a} * {k} + {b}",
+    "solution": "Subtract {b} from both sides: {a}x = {a} * {k}. Divide both sides by {a}: x = {k}. Therefore the answer is {expr}.",
+    "answer_expr": "k",
+    "vars": {"a": {"min": 2, "max": 12}, "b": {"min": 1, "max": 50}, "k": {"min": 2, "max": 30}},
+    "steps": 3
+  },
+  {
+    "family": "linear_parentheses",
+    "template": "Solve the equation: {a}(x + {b}) = {a} * {k}",
+    "solution": "Divide both sides by {a}: x + {b} = {k}. Subtract {b} from both sides: x = {k} - {b}. Therefore the answer is {expr}.",
+    "answer_expr": "k - b",
+    "vars": {"a": {"min": 2, "max": 9}, "b": {"min": 1, "max": 20}, "k": {"min": 25, "max": 60}},
+    "steps": 3
+  },
+  {
+    "family": "simplify_combine_like_terms",
+    "template": "After simplifying {a}x + {b}x + {c}, what is the coefficient of x?",
+    "solution": "Combine the x terms: {a}x + {b}x = ({a} + {b})x. The constant {c} is not an x term, so it does not change the coefficient. Therefore the answer is {expr}.",
+    "answer_expr": "a + b",
+    "vars": {"a": {"min": 1, "max": 30}, "b": {"min": 1, "max": 30}, "c": {"min": 1, "max": 100}},
+    "steps": 2
+  },
+  {
+    "family": "simplify_distribute_coefficient",
+    "template": "Expand {a}({b}x + {c}). What is the coefficient of x in the result?",
+    "solution": "Distribute {a} over the sum: {a}*{b}x + {a}*{c}. The x term is ({a}*{b})x, so its coefficient is {a} * {b}. Therefore the answer is {expr}.",
+    "answer_expr": "a * b",
+    "vars": {"a": {"min": 2, "max": 12}, "b": {"min": 1, "max": 20}, "c": {"min": 1, "max": 40}},
+    "steps": 2
+  },
+  {
+    "family": "arithmetic_sequence_nth_term",
+    "template": "An arithmetic sequence has first term {a} and common difference {d}. What is its {n}-th term?",
+    "solution": "The n-th term of an arithmetic sequence is first + (n-1)*d. Here first = {a}, d = {d}, and n = {n}. So the term is {a} + ({n} - 1)*{d}. Therefore the answer is {expr}.",
+    "answer_expr": "a + (n - 1) * d",
+    "vars": {"a": {"min": 1, "max": 25}, "d": {"min": 1, "max": 12}, "n": {"min": 2, "max": 25}},
+    "steps": 3
+  },
+  {
+    "family": "arithmetic_sequence_sum",
+    "template": "An arithmetic sequence has first term {a}, common difference {d}, and {n} terms. What is the sum of all {n} terms?",
+    "solution": "The sum of n terms of an arithmetic sequence is n*(2*first + (n-1)*d)/2. Substituting first = {a}, d = {d}, n = {n} gives {n}*(2*{a} + ({n}-1)*{d})/2. Therefore the answer is {expr}.",
+    "answer_expr": "str(n*(2*a+(n-1)*d)//2) if (n*(2*a+(n-1)*d))%2==0 else str(n*(2*a+(n-1)*d))+'/2'",
+    "vars": {"a": {"min": 1, "max": 20}, "d": {"min": 1, "max": 10}, "n": {"min": 2, "max": 20}},
+    "steps": 3
+  },
+  {
+    "family": "gcd_two_integers",
+    "template": "What is the greatest common divisor of {a} and {b}?",
+    "solution": "Write the prime factorizations of {a} and {b}. The greatest common divisor is the product of the lowest powers of every prime appearing in both factorizations, i.e. gcd({a}, {b}). Therefore the answer is {expr}.",
+    "answer_expr": "__import__('math').gcd(a, b)",
+    "vars": {"a": {"min": 12, "max": 300}, "b": {"min": 12, "max": 300}},
+    "steps": 2
+  },
+  {
+    "family": "lcm_two_integers",
+    "template": "What is the least common multiple of {a} and {b}?",
+    "solution": "For positive integers, lcm(a,b) = a*b/gcd(a,b). Here the product is {a}*{b} and the greatest common divisor is gcd({a}, {b}). Divide the product by the gcd to obtain the least common multiple. Therefore the answer is {expr}.",
+    "answer_expr": "a * b // __import__('math').gcd(a, b)",
+    "vars": {"a": {"min": 2, "max": 60}, "b": {"min": 2, "max": 60}},
+    "steps": 3
+  },
+  {
+    "family": "modular_remainder_basic",
+    "template": "What is the remainder when {n} is divided by {m}?",
+    "solution": "Divide {n} by {m} and write {n} = {m}*q + r with 0 <= r < {m}. The remainder r is exactly {n} modulo {m}. Therefore the answer is {expr}.",
+    "answer_expr": "n % m",
+    "vars": {"n": {"min": 100, "max": 2000}, "m": {"min": 3, "max": 75}},
+    "steps": 2
+  },
+  {
+    "family": "factor_out_common_factor",
+    "template": "Factor out the greatest common factor from {a}x + {a}*{b}. What is the factor multiplying (x + {b})?",
+    "solution": "Both terms contain the factor {a}: {a}x + {a}*{b} = {a}(x + {b}). The common factor outside the parentheses is {a}. Therefore the answer is {expr}.",
+    "answer_expr": "a",
+    "vars": {"a": {"min": 2, "max": 30}, "b": {"min": 1, "max": 50}},
+    "steps": 2
+  },
+  {
+    "family": "digit_sum_basic",
+    "template": "What is the sum of the decimal digits of the integer {n}?",
+    "solution": "Write {n} in decimal notation and add its digits one at a time. The digit sum of {n} is the total of those digits. Therefore the answer is {expr}.",
+    "answer_expr": "sum(int(d) for d in str(n))",
+    "vars": {"n": {"min": 100, "max": 9999}},
+    "steps": 2
+  },
+  {
+    "family": "digit_sum_modulo",
+    "template": "Compute the sum of the decimal digits of {n}, then find the remainder when that sum is divided by {m}. What is the remainder?",
+    "solution": "First add the decimal digits of {n} to get its digit sum. Then divide that sum by {m} and keep the remainder, which lies between 0 and {m}-1. Therefore the answer is {expr}.",
+    "answer_expr": "sum(int(d) for d in str(n)) % m",
+    "vars": {"n": {"min": 100, "max": 9999}, "m": {"min": 3, "max": 15}},
+    "steps": 3
+  },
+  {
+    "family": "counting_pairs_choose_two",
+    "template": "There are {n} distinct points. How many different unordered pairs of points can be chosen?",
+    "solution": "There are {n} choices for the first point and {n}-1 choices for the second, giving {n}*({n}-1) ordered pairs. Each unordered pair is counted twice, so divide by 2. Therefore the answer is {expr}.",
+    "answer_expr": "n * (n - 1) // 2",
+    "vars": {"n": {"min": 3, "max": 40}},
+    "steps": 2
+  },
+  {
+    "family": "proportion_unit_price",
+    "template": "If {a} identical notebooks cost {a}*{p} cents in total, how many cents do {b} identical notebooks cost at the same price?",
+    "solution": "The cost of {a} notebooks is {a}*{p} cents, so one notebook costs {p} cents. Multiplying, {b} notebooks cost {b}*{p} cents. Therefore the answer is {expr}.",
+    "answer_expr": "b * p",
+    "vars": {"a": {"min": 2, "max": 15}, "p": {"min": 2, "max": 25}, "b": {"min": 2, "max": 40}},
+    "steps": 3
+  }
+]

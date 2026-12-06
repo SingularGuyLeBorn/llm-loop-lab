@@ -1,0 +1,261 @@
+[
+  {
+    "family": "multi_step_price_compare",
+    "stage": "rl",
+    "template": "Store A sells a {item} for {a} dollars plus a one-time {fee} dollar membership fee. Store B sells the same {item} for {b} dollars with no membership fee. For {n} {item}, how many dollars cheaper is the less expensive store?",
+    "solution": "Store A charges {a} dollars per {item} plus the {fee} dollar fee, so its total is {a}*{n} + {fee}. Store B charges {b} dollars per {item}, so its total is {b}*{n}. Compute both totals, then take the positive difference between them. So the answer is {expr}.",
+    "answer_expr": "abs(a*n+fee-b*n)",
+    "vars": {
+      "a": {"min": 5, "max": 40},
+      "b": {"min": 5, "max": 40},
+      "fee": {"min": 5, "max": 50},
+      "n": {"min": 2, "max": 12},
+      "item": ["lamp", "chair", "desk", "monitor", "printer"]
+    },
+    "steps": 4
+  },
+  {
+    "family": "rate_time_distance_legs",
+    "stage": "rl",
+    "template": "A cyclist rides at {v1} kilometers per hour for {t1} hours, takes a short rest, then rides at {v2} kilometers per hour for {t2} hours. How many kilometers does the cyclist travel in total?",
+    "solution": "The first leg covers {v1}*{t1} kilometers. The second leg covers {v2}*{t2} kilometers. Add the two leg distances to get the total distance. So the answer is {expr}.",
+    "answer_expr": "v1*t1+v2*t2",
+    "vars": {
+      "v1": {"min": 8, "max": 30},
+      "v2": {"min": 8, "max": 30},
+      "t1": {"min": 1, "max": 5},
+      "t2": {"min": 1, "max": 5}
+    },
+    "steps": 3
+  },
+  {
+    "family": "percentage_change_round",
+    "stage": "rl",
+    "template": "A town had {a} residents last year and {b} residents this year. By what percent did the population change, rounded to the nearest whole percent? Report an increase as a positive number and a decrease as a negative number.",
+    "solution": "The change in population is {b} - {a}. Divide that change by the original population {a} and multiply by 100 to get the percent change. Round the result to the nearest whole percent. So the answer is {expr}.",
+    "answer_expr": "round((b-a)*100/a)",
+    "vars": {
+      "a": {"min": 50, "max": 400},
+      "b": {"min": 50, "max": 600}
+    },
+    "steps": 3
+  },
+  {
+    "family": "unit_conversion_flow",
+    "stage": "rl",
+    "template": "A pump moves {l} liters of water every minute. How many liters does it move in {h} hours and {m} minutes?",
+    "solution": "Convert the time to minutes: {h} hours is {h}*60 minutes, plus {m} minutes, for a total of {h}*60 + {m} minutes. Multiply the per-minute rate {l} by the total number of minutes. So the answer is {expr}.",
+    "answer_expr": "l*(60*h+m)",
+    "vars": {
+      "l": {"min": 3, "max": 40},
+      "h": {"min": 1, "max": 5},
+      "m": {"min": 0, "max": 59}
+    },
+    "steps": 3
+  },
+  {
+    "family": "unit_conversion_length_pieces",
+    "stage": "rl",
+    "template": "A rope is {m} meters long. It is cut into pieces that are each {cm} centimeters long. How many whole pieces can be made?",
+    "solution": "Convert the rope length to centimeters: {m} meters is {m}*100 centimeters. Divide by the piece length {cm} and keep only the whole number of complete pieces. So the answer is {expr}.",
+    "answer_expr": "m*100//cm",
+    "vars": {
+      "m": {"min": 1, "max": 20},
+      "cm": {"min": 7, "max": 60}
+    },
+    "steps": 3
+  },
+  {
+    "family": "counting_ordered_codes",
+    "stage": "rl",
+    "template": "A lock code is made of {n} different digits chosen in order from 0 through 9, and no digit may repeat. How many different lock codes are possible?",
+    "solution": "There are 10 choices for the first digit, 9 for the second, 8 for the third, and so on, down to 10 - {n} + 1 choices for the last digit. Multiply these {n} decreasing counts together, which equals the number of ordered arrangements of {n} digits from 10. So the answer is {expr}.",
+    "answer_expr": "__import__('math').perm(10, n)",
+    "vars": {
+      "n": {"min": 2, "max": 5}
+    },
+    "steps": 3
+  },
+  {
+    "family": "probability_all_wins_sequences",
+    "stage": "rl",
+    "template": "A spinner has {s} equal sectors, and exactly {w} of them are labeled WIN. The spinner is spun {n} times. How many of the {s} to the power {n} equally likely result sequences have every spin landing on a WIN sector?",
+    "solution": "Each spin has {w} winning sectors out of {s}, so there are {w} winning results per spin. Because the spins are independent, multiply {w} by itself {n} times to count all-winning sequences. So the answer is {expr}.",
+    "answer_expr": "w**n",
+    "vars": {
+      "s": {"min": 5, "max": 10},
+      "w": {"min": 1, "max": 4},
+      "n": {"min": 2, "max": 4}
+    },
+    "steps": 3
+  },
+  {
+    "family": "inequality_largest_integer",
+    "stage": "rl",
+    "template": "Find the largest integer x such that {a}x + {b} < {c}.",
+    "solution": "Subtract {b} from both sides to get {a}x < {c} - {b}. Divide both sides by {a} to get x < ({c} - {b})/{a}. The largest integer strictly below that bound is found by subtracting one from {c} - {b} before dividing and taking the floor. So the answer is {expr}.",
+    "answer_expr": "(c-b-1)//a",
+    "vars": {
+      "a": {"min": 2, "max": 9},
+      "b": {"min": 1, "max": 50},
+      "c": {"min": 100, "max": 400}
+    },
+    "steps": 3
+  },
+  {
+    "family": "inequality_smallest_integer",
+    "stage": "rl",
+    "template": "Find the smallest integer x such that {a}x - {b} >= {c}.",
+    "solution": "Add {b} to both sides to get {a}x >= {c} + {b}. Divide both sides by {a} to get x >= ({c} + {b})/{a}. The smallest integer satisfying this is the ceiling of that fraction, computed as ({c} + {b} + {a} - 1) divided by {a} with floor division. So the answer is {expr}.",
+    "answer_expr": "(c+b+a-1)//a",
+    "vars": {
+      "a": {"min": 2, "max": 9},
+      "b": {"min": 1, "max": 50},
+      "c": {"min": 100, "max": 400}
+    },
+    "steps": 3
+  },
+  {
+    "family": "debug_off_by_one_sum",
+    "stage": "rl",
+    "template": "The function below is supposed to return the sum of the integers from 1 through n inclusive, but it contains an off-by-one bug:\ndef total(n):\n    s = 0\n    for i in range(1, n):\n        s += i\n    return s\nFor n = {n}, what value does this buggy function actually return?",
+    "solution": "The call range(1, n) stops before n, so the loop adds the integers 1 through n-1 instead of 1 through n. The sum of the integers 1 through n-1 is (n-1)*n/2. Substitute n = {n} and simplify. So the answer is {expr}.",
+    "answer_expr": "n*(n-1)//2",
+    "vars": {
+      "n": {"min": 5, "max": 40}
+    },
+    "steps": 3
+  },
+  {
+    "family": "debug_range_exclusive_count",
+    "stage": "rl",
+    "template": "The code below is meant to count how many multiples of k lie between 1 and n inclusive, but it uses an exclusive upper bound:\ndef count_multiples(n, k):\n    c = 0\n    for i in range(1, n):\n        if i % k == 0:\n            c += 1\n    return c\nFor n = {n} and k = {k}, how many multiples does this buggy code count?",
+    "solution": "Because range(1, n) excludes n, the loop only examines 1 through n-1. The multiples of k in that range are k, 2k, and so on, up to the largest multiple not exceeding n-1. That count is (n-1) divided by k with floor division. So the answer is {expr}.",
+    "answer_expr": "(n-1)//k",
+    "vars": {
+      "n": {"min": 20, "max": 120},
+      "k": {"min": 2, "max": 12}
+    },
+    "steps": 3
+  },
+  {
+    "family": "cot_sequential_operations",
+    "stage": "rl",
+    "template": "Follow these steps in order. Start with {a}. Multiply it by {b}. Subtract {c} from the result. Then add {d}. What number do you end with?",
+    "solution": "Start with {a}. Multiply by {b} to get {a}*{b}. Subtract {c} to get {a}*{b} - {c}. Finally add {d}. So the answer is {expr}.",
+    "answer_expr": "a*b-c+d",
+    "vars": {
+      "a": {"min": 5, "max": 15},
+      "b": {"min": 3, "max": 9},
+      "c": {"min": 1, "max": 10},
+      "d": {"min": 1, "max": 40}
+    },
+    "steps": 4
+  },
+  {
+    "family": "cot_workrate_combined",
+    "stage": "rl",
+    "template": "Machine A produces {a} parts per hour and machine B produces {b} parts per hour. The two machines run together for {h} hours. Then machine A runs alone for {h2} more hours. How many parts are produced in total?",
+    "solution": "While both machines run, they produce {a} + {b} parts per hour for {h} hours, giving ({a} + {b})*{h} parts. Then machine A alone produces {a}*{h2} parts. Add the two amounts. So the answer is {expr}.",
+    "answer_expr": "(a+b)*h+a*h2",
+    "vars": {
+      "a": {"min": 5, "max": 40},
+      "b": {"min": 5, "max": 40},
+      "h": {"min": 1, "max": 6},
+      "h2": {"min": 1, "max": 6}
+    },
+    "steps": 4
+  },
+  {
+    "family": "comparison_bulk_unit_price",
+    "stage": "rl",
+    "template": "A shop sells single pens for {p1} dollars each. It also sells a box of {n} pens for {p2} dollars. How many dollars does a buyer save by purchasing {k} boxes instead of {k}*{n} individual pens?",
+    "solution": "Buying {k} boxes costs {k}*{p2} dollars and provides {k}*{n} pens. Buying the same {k}*{n} pens individually costs {k}*{n}*{p1} dollars. Take the positive difference between the individual cost and the box cost. So the answer is {expr}.",
+    "answer_expr": "abs(k*n*p1-k*p2)",
+    "vars": {
+      "p1": {"min": 2, "max": 10},
+      "n": {"min": 5, "max": 20},
+      "p2": {"min": 20, "max": 100},
+      "k": {"min": 1, "max": 5}
+    },
+    "steps": 4
+  },
+  {
+    "family": "rate_overtime_pay",
+    "stage": "rl",
+    "template": "A worker earns {r} dollars per hour for the first {h} hours of a shift. Each additional hour is paid at {m} times the normal hourly rate. If the worker works {t} hours in total, how many dollars does the worker earn?",
+    "solution": "The first {h} hours pay {r}*{h} dollars. The remaining {t} - {h} hours pay {r}*{m} dollars per hour, giving {r}*{m}*({t} - {h}) dollars. Add the regular pay and the overtime pay. So the answer is {expr}.",
+    "answer_expr": "r*h+r*m*(t-h)",
+    "vars": {
+      "r": {"min": 10, "max": 40},
+      "h": {"min": 6, "max": 8},
+      "m": {"min": 1, "max": 2},
+      "t": {"min": 9, "max": 14}
+    },
+    "steps": 4
+  },
+  {
+    "family": "percentage_discount_then_tax",
+    "stage": "rl",
+    "template": "An item has a list price of {p} dollars. It is first discounted by {d} percent, and then a {t} percent sales tax is added to the discounted price. What is the final price in dollars, rounded to the nearest dollar?",
+    "solution": "After the {d} percent discount the price is {p}*(100 - {d})/100 dollars. Adding {t} percent tax multiplies that by (100 + {t})/100. Combine the two factors and round to the nearest dollar. So the answer is {expr}.",
+    "answer_expr": "round(p*(100-d)*(100+t)/10000)",
+    "vars": {
+      "p": {"min": 20, "max": 500},
+      "d": {"min": 5, "max": 50},
+      "t": {"min": 4, "max": 12}
+    },
+    "steps": 4
+  },
+  {
+    "family": "unit_conversion_speed",
+    "stage": "rl",
+    "template": "A car travels at a constant speed of {v} kilometers per hour. What is this speed in meters per second, rounded to the nearest whole number?",
+    "solution": "One kilometer is 1000 meters and one hour is 3600 seconds, so multiply {v} by 1000 and divide by 3600. Round the result to the nearest whole number. So the answer is {expr}.",
+    "answer_expr": "round(v*1000/3600)",
+    "vars": {
+      "v": {"min": 20, "max": 140}
+    },
+    "steps": 3
+  },
+  {
+    "family": "counting_grid_paths",
+    "stage": "rl",
+    "template": "A robot starts at the bottom-left corner of a grid and must reach the top-right corner, moving only right and up. The grid is {a} steps wide and {b} steps tall. How many different shortest paths can the robot take?",
+    "solution": "Every shortest path uses exactly {a} right moves and {b} up moves, for {a} + {b} moves total. The number of distinct orderings of those moves is the number of ways to choose which {a} of the {a} + {b} positions are right moves, which is the binomial coefficient of {a} + {b} choose {a}. So the answer is {expr}.",
+    "answer_expr": "__import__('math').comb(a+b, a)",
+    "vars": {
+      "a": {"min": 2, "max": 8},
+      "b": {"min": 2, "max": 8}
+    },
+    "steps": 3
+  },
+  {
+    "family": "inequality_budget_pens",
+    "stage": "rl",
+    "template": "A student has {budget} dollars. Each notebook costs {c} dollars and each pen costs {p} dollars. The student buys {nb} notebooks. What is the largest number of pens the student can buy without exceeding the budget?",
+    "solution": "The notebooks cost {c}*{nb} dollars, leaving {budget} - {c}*{nb} dollars. Divide the remaining money by the price of one pen {p} and keep the whole number of pens. So the answer is {expr}.",
+    "answer_expr": "(budget-c*nb)//p",
+    "vars": {
+      "budget": {"min": 60, "max": 200},
+      "c": {"min": 3, "max": 10},
+      "p": {"min": 1, "max": 5},
+      "nb": {"min": 1, "max": 3}
+    },
+    "steps": 4
+  },
+  {
+    "family": "cot_average_fourth_score",
+    "stage": "rl",
+    "template": "A student scored {s1}, {s2}, and {s3} on three tests. What score must the student earn on a fourth test so that the average of all four tests is exactly {avg}?",
+    "solution": "If the average of four tests is {avg}, the total of the four scores must be 4*{avg}. The first three scores add to {s1} + {s2} + {s3}. Subtract that sum from the required total to find the fourth score. So the answer is {expr}.",
+    "answer_expr": "4*avg-s1-s2-s3",
+    "vars": {
+      "avg": {"min": 70, "max": 90},
+      "s1": {"min": 40, "max": 70},
+      "s2": {"min": 40, "max": 70},
+      "s3": {"min": 40, "max": 70}
+    },
+    "steps": 3
+  }
+]
